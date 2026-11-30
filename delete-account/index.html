@@ -11,5 +11,5 @@
 <label>Anything we should know (optional)</label><textarea id="note" rows="3"></textarea>
 <button type="submit">Request deletion</button><p id="msg"></p></form>
 <script>document.getElementById('f').addEventListener('submit', async (e) => { e.preventDefault();
-const r = await fetch(location.pathname, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: document.getElementById('email').value, note: document.getElementById('note').value }) });
+const r = await fetch('https://vokkjxzghjwiujeulzde.supabase.co/functions/v1/legal/delete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: document.getElementById('email').value, note: document.getElementById('note').value }) });
 document.getElementById('msg').textContent = r.ok ? 'Request received. We will process it and confirm by email.' : 'Something went wrong. Please email contact@digitalfosters.com instead.'; });</script></main></body></html>
