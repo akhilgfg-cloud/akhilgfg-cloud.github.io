@@ -68,6 +68,7 @@ p{text-wrap:pretty}
 .hero h1 em{font-style:normal;color:var(--pink)}
 .hero .sub{font-size:20px;color:var(--muted);max-width:30em;margin:22px 0 30px}
 .stores{display:flex;gap:12px;flex-wrap:wrap}
+.soon{font-family:var(--round);font-weight:600;font-size:16px;color:var(--plum);background:var(--yellow-pale,#FFF3D6);border:1.5px solid var(--plum);border-radius:999px;padding:10px 20px;margin:0}
 .testing{display:flex;gap:10px;align-items:flex-start;margin-top:22px;font-size:14px;color:var(--muted);max-width:30em}
 .testing i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-top:6px;box-shadow:0 0 0 4px rgba(255,138,91,.22)}
 .testing a{font-weight:600;color:var(--plum)}
@@ -981,16 +982,8 @@ p{text-wrap:pretty}
         <h1 class="rv">Post your free time. A group forms, and you <em>meet in person.</em></h1>
         <p class="sub rv">Tell us when you're free. A small group of 3 to 5 people nearby forms on its own, you pick a place together, and you can leave any moment.</p>
         <div class="stores rv">
-          <!-- PLACEHOLDER: App Store link. Replace href with your App Store URL (and use Apple's official badge if you prefer). -->
-          <a class="store" href="#APP-STORE-URL" aria-label="Download on the App Store">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-4zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
-            <span><small>Download on the</small><b>App Store</b></span>
-          </a>
-          <!-- PLACEHOLDER: Google Play link. Replace href with your Play Store URL (and use Google's official badge if you prefer). -->
-          <a class="store" href="#GOOGLE-PLAY-URL" aria-label="Get it on Google Play">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8 13.6 12 4 21.2c-.4-.2-.6-.6-.6-1.1V3.9c0-.5.2-.9.6-1.1z" fill="#B57BD0"/><path d="m16.8 8.8-3.2 3.2L4 2.8c.2-.1.5-.1.8.1l12 5.9z" fill="#FFC24D"/><path d="m16.8 15.2-12 5.9c-.3.2-.6.2-.8.1l9.6-9.2 3.2 3.2z" fill="#E85A88"/><path d="m20.4 13-3.6 2.2-3.2-3.2 3.2-3.2 3.6 2.2c.8.5.8 1.5 0 2z" fill="#FF8A5B"/></svg>
-            <span><small>Get it on</small><b>Google Play</b></span>
-          </a>
+          <!-- No store links until the apps are live (CTO Q4, Dec 1, 2026): plain text, not badges. -->
+          <p class="soon">Coming soon to iPhone and Android</p>
         </div>
       </div>
 
@@ -1273,6 +1266,14 @@ p{text-wrap:pretty}
     pw.setAttribute('autocomplete',create?'new-password':'current-password');
     pw.placeholder=create?'At least 8 characters':'Your password';
   })});
+  // Header "Sign in" must land on the form in sign-in mode, not create mode
+  // (register M-29). Once a session flips that link to "Open the app" its
+  // href changes, and this handler steps aside.
+  var headSignin=document.getElementById('headSignin');
+  if(headSignin){headSignin.addEventListener('click',function(){
+    if(headSignin.getAttribute('href')!=='#join')return;
+    tabs.forEach(function(t){if(t.dataset.mode==='signin')t.click()});
+  })}
   var eye=document.getElementById('eye');
   eye.addEventListener('click',function(){var show=pw.type==='password';pw.type=show?'text':'password';eye.textContent=show?'Hide':'Show';eye.setAttribute('aria-label',show?'Hide password':'Show password')});
   // FORM: live auth wiring is the module script at the end of the body.
