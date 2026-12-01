@@ -133,6 +133,8 @@ p{text-wrap:pretty}
 .google svg{width:20px;height:20px}
 .legal{font-size:13px;color:var(--muted);text-align:center;margin-top:18px}
 .legal a{font-weight:700;color:var(--plum)}
+.forgot{display:block;text-align:right;font-size:13px;font-weight:700;color:var(--plum);margin:-8px 0 14px}
+.forgot[hidden]{display:none}
 .form-note{font-size:13px;color:var(--purple);font-weight:700;text-align:center;margin-top:10px;min-height:1.2em}
 
 /* ---------- HOW IT WORKS ---------- */
@@ -1025,6 +1027,7 @@ p{text-wrap:pretty}
         </div>
         <label class="field"><span>Email</span><div class="in"><input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></div></label>
         <label class="field"><span>Password</span><div class="in"><input type="password" name="password" id="pw" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8"><button type="button" class="eye" id="eye" aria-label="Show password">Show</button></div></label>
+        <a class="forgot" id="forgotPw" href="https://mingledots.com/app/reset-password" hidden>Forgot password?</a>
         <button class="btn btn-plum" type="submit" id="submitBtn">Create free account</button>
         <div class="or">or</div>
         <button class="btn google" type="button" id="googleBtn">
@@ -1258,13 +1261,15 @@ p{text-wrap:pretty}
     els.forEach(function(el,i){el.style.transitionDelay=(el.closest('.hero')?i*0.08:0)+'s';io.observe(el)});
   }else{els.forEach(function(el){el.classList.add('in')})}
   // auth tabs (visual only)
-  var tabs=document.querySelectorAll('.tabs button'),btn=document.getElementById('submitBtn'),pw=document.getElementById('pw');
+  var tabs=document.querySelectorAll('.tabs button'),btn=document.getElementById('submitBtn'),pw=document.getElementById('pw'),forgot=document.getElementById('forgotPw');
   tabs.forEach(function(t){t.addEventListener('click',function(){
     tabs.forEach(function(x){x.setAttribute('aria-selected',x===t)});
     var create=t.dataset.mode==='create';
     btn.textContent=create?'Create free account':'Sign in';
     pw.setAttribute('autocomplete',create?'new-password':'current-password');
     pw.placeholder=create?'At least 8 characters':'Your password';
+    // "Forgot password?" belongs to sign-in only (WEB-04).
+    if(forgot)forgot.hidden=create;
   })});
   // Header "Sign in" must land on the form in sign-in mode, not create mode
   // (register M-29). Once a session flips that link to "Open the app" its
