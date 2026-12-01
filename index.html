@@ -1298,6 +1298,27 @@ function friendly(msg) {
   return msg;
 }
 function busy(on, label) { btn.disabled = on; if (label) btn.textContent = label; }
+// Failure safety net (Dec 1, 2026): an auth call that throws or stalls must
+// never die silently. Every failure is shown to the visitor AND logged, so
+// the page reports its own failures instead of leaving no trace.
+function logAuthFailure(where, err) {
+  try {
+    sb.from('crash_reports').insert({
+      signature: 'landing-auth:' + where,
+      message: String((err && err.message) || err || 'unknown').slice(0, 500),
+      route: location.pathname,
+      platform: 'web-landing',
+      source: 'landing-auth',
+      stack: String((err && err.stack) || '').slice(0, 1000) || null
+    }).then(() => {}, () => {});
+  } catch (e) { /* logging must never block the visitor */ }
+}
+function withTimeout(promise, ms) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error('Network request timed out')), ms))
+  ]);
+}
 const authReturn = /access_token=/.test(location.hash) || /[?&]code=/.test(location.search);
 sb.auth.getSession().then(({ data }) => {
   if (data.session) {
@@ -1315,26 +1336,45 @@ form.addEventListener('submit', async (e) => {
   note.textContent = '';
   if (mode() === 'create') {
     busy(true, 'Creating your account...');
-    const { data, error } = await sb.auth.signUp({ email: em, password: pw.value, options: { emailRedirectTo: location.origin + APP + 'confirm', data: { terms_accepted_at: new Date().toISOString() } } });
-    if (error) { busy(false, 'Create free account'); note.textContent = friendly(error.message); return; }
-    if (data.user && !data.session && (data.user.identities?.length ?? 0) === 0) { busy(false, 'Create free account'); note.textContent = 'An account with this email already exists. Try signing in.'; return; }
-    if (!data.session) { location.href = APP + 'check-email?email=' + encodeURIComponent(em); return; }
-    location.href = APP;
+    try {
+      const { data, error } = await withTimeout(sb.auth.signUp({ email: em, password: pw.value, options: { emailRedirectTo: location.origin + APP + 'confirm', data: { terms_accepted_at: new Date().toISOString() } } }), 25000);
+      if (error) { busy(false, 'Create free account'); note.textContent = friendly(error.message); return; }
+      if (data.user && !data.session && (data.user.identities?.length ?? 0) === 0) { busy(false, 'Create free account'); note.textContent = 'An account with this email already exists. Try signing in.'; return; }
+      if (!data.session) { location.href = APP + 'check-email?email=' + encodeURIComponent(em); return; }
+      location.href = APP;
+    } catch (err) {
+      logAuthFailure('signup', err);
+      busy(false, 'Create free account');
+      note.textContent = friendly(String((err && err.message) || err));
+      return;
+    }
   } else {
     busy(true, 'Signing you in...');
-    const { error } = await sb.auth.signInWithPassword({ email: em, password: pw.value });
-    if (error) {
+    try {
+      const { error } = await withTimeout(sb.auth.signInWithPassword({ email: em, password: pw.value }), 25000);
+      if (error) {
+        busy(false, 'Sign in');
+        if ((error.code === 'email_not_confirmed') || /email not confirmed/i.test(error.message)) { location.href = APP + 'check-email?email=' + encodeURIComponent(em); return; }
+        note.textContent = friendly(error.message); return;
+      }
+      location.href = APP;
+    } catch (err) {
+      logAuthFailure('signin', err);
       busy(false, 'Sign in');
-      if ((error.code === 'email_not_confirmed') || /email not confirmed/i.test(error.message)) { location.href = APP + 'check-email?email=' + encodeURIComponent(em); return; }
-      note.textContent = friendly(error.message); return;
+      note.textContent = friendly(String((err && err.message) || err));
+      return;
     }
-    location.href = APP;
   }
 });
 document.getElementById('googleBtn').addEventListener('click', async () => {
   note.textContent = '';
-  const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + APP + 'auth-callback' } });
-  if (error) note.textContent = friendly(error.message);
+  try {
+    const { error } = await withTimeout(sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + APP + 'auth-callback' } }), 25000);
+    if (error) note.textContent = friendly(error.message);
+  } catch (err) {
+    logAuthFailure('google', err);
+    note.textContent = friendly(String((err && err.message) || err));
+  }
 });
 </script>
 
