@@ -1298,8 +1298,14 @@ function friendly(msg) {
   return msg;
 }
 function busy(on, label) { btn.disabled = on; if (label) btn.textContent = label; }
+const authReturn = /access_token=/.test(location.hash) || /[?&]code=/.test(location.search);
 sb.auth.getSession().then(({ data }) => {
-  if (data.session) { const h = document.getElementById('headSignin'); if (h) { h.textContent = 'Open the app'; h.href = APP; } }
+  if (data.session) {
+    if (authReturn) { location.href = APP; return; }
+    const h = document.getElementById('headSignin'); if (h) { h.textContent = 'Open the app'; h.href = APP; }
+  } else if (authReturn) {
+    setTimeout(() => sb.auth.getSession().then(({ data: d2 }) => { if (d2.session) location.href = APP; }), 1200);
+  }
 });
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
