@@ -1477,7 +1477,7 @@ document.getElementById('googleBtn').addEventListener('click', async () => {
   var root=document.getElementById('dxchain'); if(!root) return;
   var seq=[['a',1500],['b',1700],['c',1700],['d',1500],['e',3400]];
   var i=0;
-  function step(){root.dataset.stage=seq[i][0];var d=seq[i][1];i=(i+1)%seq.length;setTimeout(step,d);}
+  function step(){root.dataset.stage=seq[i][0];var d=seq[i][1];i++;if(i<seq.length)setTimeout(step,d);}
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){root.dataset.stage='e';return;}
   step();
 })();
