@@ -1551,7 +1551,7 @@ document.getElementById('googleBtn').addEventListener('click', async () => {
 <script>
 (function(){
   var roots=document.querySelectorAll('.dx-chain'); if(!roots.length) return;
-  var seq=[['a',1500],['b',1700],['c',1700],['d',1500],['e',3400]];
+  var seq=[['a',350],['b',550],['c',550],['d',500],['e',10]];
   var i=0;
   function setAll(v){for(var k=0;k<roots.length;k++) roots[k].dataset.stage=v;}
   function step(){setAll(seq[i][0]);var d=seq[i][1];i++;if(i<seq.length)setTimeout(step,d);}
