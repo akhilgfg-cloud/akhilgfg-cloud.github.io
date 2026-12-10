@@ -1504,5 +1504,71 @@ document.getElementById('googleBtn').addEventListener('click', async () => {
 })();
 </script>
 
+<!-- Mingle Dots tracking with consent. Replace G-CNDGGZZ8LM and 1436171911604906.
+     Marketing page only. Never add to /app (signed-in web app).
+     Nothing loads until the visitor accepts. Decline = no GA, no Meta, no cookies. -->
+<style>
+.md-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:520px;margin:0 auto;background:#2C1535;color:#FFF6E6;border-radius:18px;padding:16px 18px;box-shadow:0 18px 40px -18px rgba(44,21,53,.55);font-size:14px;line-height:1.45;display:none}
+.md-consent.show{display:block}
+.md-consent p{margin:0 0 12px}
+.md-consent a{color:#FFC24D}
+.md-consent .row{display:flex;gap:10px}
+.md-consent button{flex:1;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;border:1.5px solid #FFF6E6}
+.md-consent .yes{background:#E85A88;border-color:#E85A88;color:#fff}
+.md-consent .no{background:transparent;color:#FFF6E6}
+</style>
+<div class="md-consent" id="mdConsent" role="dialog" aria-label="Cookie consent">
+  <p>We use Google Analytics and Meta cookies to see how people find Mingle Dots and whether they tap through to the app. Nothing is tracked unless you accept. <a href="/privacy/">Privacy policy</a></p>
+  <div class="row">
+    <button class="no" id="mdConsentNo" type="button">Decline</button>
+    <button class="yes" id="mdConsentYes" type="button">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  var GA_ID='G-CNDGGZZ8LM', PIXEL_ID='1436171911604906', KEY='md-tracking-consent';
+  var choice=null;
+  try{choice=localStorage.getItem(KEY)}catch(e){}
+  function loadTracking(){
+    var s=document.createElement('script');s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date());
+    gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+    gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+    gtag('config',GA_ID,{anonymize_ip:true});
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init',PIXEL_ID);
+    fbq('track','PageView');
+    document.querySelectorAll('a[href*="play.google.com"]').forEach(function(a){
+      a.addEventListener('click',function(){
+        gtag('event','click_android',{event_category:'store',event_label:'google_play'});
+        fbq('track','Lead',{content_name:'google_play_click'});
+      });
+    });
+    document.querySelectorAll('a[href="#join"],#headSignin').forEach(function(a){
+      a.addEventListener('click',function(){
+        gtag('event','click_signin',{event_category:'engagement'});
+        fbq('trackCustom','ClickSignIn');
+      });
+    });
+  }
+  if(choice==='yes'){loadTracking();return}
+  if(choice==='no'){return}
+  var box=document.getElementById('mdConsent');
+  box.classList.add('show');
+  document.getElementById('mdConsentYes').addEventListener('click',function(){
+    try{localStorage.setItem(KEY,'yes')}catch(e){}
+    box.classList.remove('show');loadTracking();
+  });
+  document.getElementById('mdConsentNo').addEventListener('click',function(){
+    try{localStorage.setItem(KEY,'no')}catch(e){}
+    box.classList.remove('show');
+  });
+})();
+</script>
+
 </body>
 </html>
