@@ -69,6 +69,7 @@ p{text-wrap:pretty}
 .hero .sub{font-size:20px;color:var(--muted);max-width:30em;margin:22px 0 30px}
 .stores{display:flex;gap:12px;flex-wrap:wrap}
 .soon{font-family:var(--round);font-weight:600;font-size:16px;color:var(--plum);background:var(--yellow-pale,#FFF3D6);border:1.5px solid var(--plum);border-radius:999px;padding:10px 20px;margin:0}
+.soon-link{background:var(--plum);color:var(--cream,#FFF6E6);text-decoration:none;display:inline-block}
 .testing{display:flex;gap:10px;align-items:flex-start;margin-top:22px;font-size:14px;color:var(--muted);max-width:30em}
 .testing i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-top:6px;box-shadow:0 0 0 4px rgba(255,138,91,.22)}
 .testing a{font-weight:600;color:var(--plum)}
@@ -1017,7 +1018,8 @@ p{text-wrap:pretty}
 .dx-chaincard{display:none !important}
 .dx-chain{margin-top:12px;max-width:none;position:relative;z-index:5;background:var(--cream,#FFF6E6);border-radius:16px;padding:6px 12px 6px 2px}
 .hero .stores{position:relative;z-index:5}
-.stage::before{top:74% !important}
+.stage::before{width:112% !important;left:50%;right:auto;top:66% !important;transform:translate(-50%,-50%)}
+.stage::after{left:1%;bottom:1%}
 .dx-rail{left:22px}
 .dx-disc{flex-basis:46px;height:46px}
 .dx-disc img{width:30px;height:30px}
@@ -1044,8 +1046,8 @@ p{text-wrap:pretty}
 </div>
 
         <div class="stores rv">
-          <!-- No store links until the apps are live (CTO Q4, Dec 1, 2026): plain text, not badges. -->
-          <p class="soon">Coming soon to iPhone and Android</p>
+          <!-- Android live on Play Dec 4, 2026; iPhone still in Apple review. -->
+          <a class="soon soon-link" href="https://play.google.com/store/apps/details?id=com.digitalfosters.mingledots" target="_blank" rel="noopener">Get it on Android &middot; iPhone coming soon</a>
         </div>
       </div>
 
