@@ -1,15 +1,94 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Delete your Mingle Dots account · Mingle Dots</title>
-<style>body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#11132B;color:#EDEDF4;margin:0;padding:32px 20px 64px;line-height:1.6}main{max-width:720px;margin:0 auto}h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 8px;color:#B9A7F9}.sub{color:#9A9AB0;font-size:14px;margin-bottom:24px}a{color:#F2788A}input,textarea{width:100%;box-sizing:border-box;background:#1B1E3D;border:1px solid #34365E;border-radius:10px;color:#EDEDF4;padding:12px;margin:6px 0 14px;font-size:16px}button{background:#7C6CF0;color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;font-weight:600;cursor:pointer}label{font-size:14px;color:#C9C9DA}</style>
-</head><body><main>
-<h1>Delete your Mingle Dots account</h1><div class="sub">Mingle Dots, operated by Digital Fosters.</div>
-<p>The fastest way is inside the app: open Mingle Dots, go to Profile, then Delete account. Your profile, free times, group memberships, messages and ratings are deleted right away.</p>
-<p>If you cannot open the app, send a request here with the email address on your account and we will delete the account and its data within 30 days, usually much sooner. We may email you once to confirm the request is really yours.</p>
+<title>Delete your account · Mingle Dots</title>
+<link rel="icon" href="/favicon.png">
+<style>
+*{box-sizing:border-box}body{font-family:"Fredoka","Nunito",-apple-system,Segoe UI,Roboto,sans-serif;background:#FFF6E6;color:#2C1535;margin:0;line-height:1.55}
+header{display:flex;align-items:center;gap:12px;max-width:680px;margin:0 auto;padding:28px 24px 8px}
+header img{width:44px;height:44px;border-radius:12px}header a{color:#2C1535;text-decoration:none;font-weight:700;font-size:20px}
+main{max-width:680px;margin:0 auto;padding:24px 24px 72px}
+h1{font-size:38px;line-height:1.12;margin:18px 0 12px}
+p{color:#4A3357;font-size:17px}
+.card{background:#FFFDF8;border:1.5px solid #F1E6F5;border-radius:24px;padding:28px;margin:28px 0}
+label{display:block;font-weight:700;margin:18px 0 8px}
+input[type=email],input[type=text]{width:100%;padding:15px 18px;border:2px solid #E8D9F2;border-radius:14px;font-size:17px;font-family:inherit;background:#fff;color:#2C1535}
+input:focus{outline:none;border-color:#E85A88}
+.btn{display:inline-block;border:none;cursor:pointer;background:#2C1535;color:#FFF6E6;font-weight:700;padding:15px 28px;border-radius:999px;font-size:17px;font-family:inherit;margin-top:22px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-delete{background:#C62828;color:#fff}
+.msg{margin-top:18px;font-weight:600;display:none}
+.msg.err{color:#C62828}.msg.ok{color:#1F7A44}
+.hidden{display:none}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-weight:600}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:#C62828}
+.small{font-size:15px;color:#8A7196}
+a{color:#C93A6B;font-weight:600}
+</style></head><body>
+<header><img src="/icon.png" alt=""><a href="/">Mingle Dots</a></header>
+<main>
+<h1>Delete your Mingle Dots account</h1>
+<p>The fastest way is inside the app: open Mingle Dots, go to Profile, then Delete account.</p>
+<p>You can also delete it right here. We email you a code to prove the account is yours, then your profile, photos, free times, group memberships and messages are deleted right away. This cannot be undone.</p>
 
-<form id="f"><label>Email address on your Mingle Dots account</label><input type="email" id="email" required placeholder="you@example.com">
-<label>Anything we should know (optional)</label><textarea id="note" rows="3"></textarea>
-<button type="submit">Request deletion</button><p id="msg"></p></form>
-<script>document.getElementById('f').addEventListener('submit', async (e) => { e.preventDefault();
-const r = await fetch('https://vokkjxzghjwiujeulzde.supabase.co/functions/v1/legal/delete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: document.getElementById('email').value, note: document.getElementById('note').value }) });
-document.getElementById('msg').textContent = r.ok ? 'Request received. We will process it and confirm by email.' : 'Something went wrong. Please email contact@digitalfosters.com instead.'; });</script></main></body></html>
+<div class="card" id="step1">
+<label for="email">Email address on your Mingle Dots account</label>
+<input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+<button class="btn" id="send">Email me a code</button>
+<p class="msg" id="msg1"></p>
+</div>
+
+<div class="card hidden" id="step2">
+<p>We sent a 6-digit code to <strong id="sentto"></strong>. Enter it here.</p>
+<label for="code">Code from your email</label>
+<input type="text" id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" maxlength="6">
+<label class="check"><input type="checkbox" id="sure"><span>I understand this permanently deletes my account and my data.</span></label>
+<button class="btn btn-delete" id="del" disabled>Delete my account permanently</button>
+<p class="msg" id="msg2"></p>
+</div>
+
+<div class="card hidden" id="done">
+<h2>Your account is deleted</h2>
+<p>Everything is gone. If you ever want to come back, you are welcome to sign up again as a new person.</p>
+</div>
+
+<p class="small">Signed up with Google and no email code arrives? Open the app and delete from Profile instead, or write to <a href="mailto:contact@digitalfosters.com">contact@digitalfosters.com</a> and we will help. Safety reports about other people are kept without your name, as our <a href="/privacy/">Privacy Policy</a> explains.</p>
+</main>
+<script>
+const URL_='https://vokkjxzghjwiujeulzde.supabase.co';
+const ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZva2tqeHpnaGp3aXVqZXVsemRlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1NTkxNDYsImV4cCI6MjExMTEzNTE0Nn0.P8vYBkGtKhs5jX_pHn-hlBMVFjTdWQF6vABCGP05cvs';
+const $=id=>document.getElementById(id);
+function show(id,text,ok){const m=$(id);m.textContent=text;m.className='msg '+(ok?'ok':'err');m.style.display='block';}
+$('send').onclick=async()=>{
+  const email=$('email').value.trim();
+  if(!email||!email.includes('@')){show('msg1','Enter the email address on your account.');return;}
+  $('send').disabled=true;$('send').textContent='Sending…';
+  try{
+    const r=await fetch(URL_+'/auth/v1/otp',{method:'POST',headers:{'Content-Type':'application/json',apikey:ANON},body:JSON.stringify({email,create_user:false})});
+    if(!r.ok)throw new Error();
+    $('sentto').textContent=email;
+    $('step1').classList.add('hidden');$('step2').classList.remove('hidden');
+  }catch(e){
+    show('msg1','We could not send a code to that email. Check it is the address on your account, or delete from inside the app.');
+    $('send').disabled=false;$('send').textContent='Email me a code';
+  }
+};
+$('sure').onchange=()=>{$('del').disabled=!$('sure').checked;};
+$('del').onclick=async()=>{
+  const email=$('email').value.trim(),code=$('code').value.trim();
+  if(code.length!==6){show('msg2','Enter the 6-digit code from your email.');return;}
+  $('del').disabled=true;$('del').textContent='Deleting…';
+  try{
+    const v=await fetch(URL_+'/auth/v1/verify',{method:'POST',headers:{'Content-Type':'application/json',apikey:ANON},body:JSON.stringify({type:'email',email,token:code})});
+    const session=await v.json();
+    if(!v.ok||!session.access_token)throw new Error('code');
+    const d=await fetch(URL_+'/functions/v1/delete-account',{method:'POST',headers:{'Content-Type':'application/json',apikey:ANON,Authorization:'Bearer '+session.access_token},body:'{}'});
+    const out=await d.json().catch(()=>({}));
+    if(!d.ok||!out.deleted)throw new Error('delete');
+    $('step2').classList.add('hidden');$('done').classList.remove('hidden');
+  }catch(e){
+    show('msg2',e.message==='code'?'That code did not work. Check the newest email and try again.':'Something went wrong and nothing was deleted. Try again, or email contact@digitalfosters.com.');
+    $('del').disabled=false;$('del').textContent='Delete my account permanently';
+  }
+};
+</script>
+</body></html>
