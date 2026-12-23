@@ -1,14 +1,7 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>You're invited · Mingle Dots</title><link rel="stylesheet" href="../site.css"><script src="../config.js"></script></head>
-<body><main>
-<h1>You're invited to Mingle Dots</h1>
-<p>Small groups of 3 to 5 people nearby, free at the same time. Nobody organises anything, there is no host: the group forms automatically.</p>
-<div class="card"><p>Your invite code</p><div class="code" id="code"></div><p class="fine">On Android it is filled in for you when you install from the button below. The iPhone app is coming soon. When it arrives, paste it on the "You're in" screen after you sign up (within 7 days of joining).</p></div>
-<p><span aria-disabled="true">iPhone coming soon</span> · <a id="and" href="#">Get it on Google Play</a></p>
-</main>
-<script>
-const c=(location.pathname.split('/i/')[1]||'').replace(/[^a-z0-9]/gi,'').slice(0,7).toLowerCase();
-document.getElementById('code').textContent=c||'—';
-document.getElementById('and').href=window.MD.PLAY_STORE+(c.length===7?'&referrer='+encodeURIComponent('invite='+c):'');
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You’re invited · Mingle Dots</title><meta name="robots" content="noindex"><meta name="theme-color" content="#12081A"><link rel="icon" href="../img/favicon.png"><link rel="stylesheet" href="../site.css"><script src="../config.js"></script></head><body><header class="top"><a class="brand" href="../index.html"><img src="../img/logo-mark.png" alt="" width="40" height="40">Mingle Dots</a><a class="in" href="../index.html">Back to the site</a></header><main class="page"><h1>A friend wants you out of the house</h1><p>They’re on Mingle Dots. Post when you’re free, and people nearby who are free then too become your group of 3 to 5.</p>
+<div id="box"><p>Your invite code</p><div class="code" id="code"></div></div><p><a class="btn" id="and" href="#">Get it on Google Play</a></p><p><small>iPhone coming soon. Android fills the code in for you. If it doesn’t, paste it on the “You’re in” screen, within 7 days of joining.</small></p></main><footer class="end"><div class="fl"><a href="../index.html">Home</a><a href="../founders/terms.html">Founding pass terms</a><a href="../paid-terms.html">Paid features terms</a><a href="https://mingledots.com/privacy">Privacy Policy</a><a href="https://mingledots.com/terms">Terms of Service</a><a href="https://mingledots.com/support">Help and support</a></div><small>Digital Fosters, Waterloo, Canada. contact@digitalfosters.com</small></footer><script>
+const c=((location.pathname.split('/i/')[1]||'')+(new URLSearchParams(location.search).get('c')||'')).replace(/index\.html/,'').replace(/[^a-z0-9]/gi,'').slice(0,7).toLowerCase();
+document.getElementById('code').textContent=c;document.getElementById('box').hidden=!c;document.getElementById('and').href=window.MD.PLAY_STORE+(c.length===7?'&referrer='+encodeURIComponent('invite='+c):'');
 </script></body></html>

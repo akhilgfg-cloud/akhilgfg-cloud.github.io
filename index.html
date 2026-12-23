@@ -1,191 +1,179 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mingle Dots · Meet a small group nearby who are free when you are</title>
-<meta name="description" content="Post the hours you’re free. Nobody organises anything and there is no host: a small group nearby forms automatically from free time, a public place is picked and the chat opens. For friendship, not dating.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Mingle Dots">
-<meta property="og:description" content="Your next friends are free when you are.">
-<meta property="og:image" content="https://mingledots.com/assets/img/share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#12081A">
-<link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="preload" href="assets/fonts/tiktoksans-800ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<script src="config.js"></script>
-</head>
-<body>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mingle Dots</title>
+<meta name="claude:search" content="Website for Mingle Dots, an app that puts people nearby who are free at the same time into a small group of 3 to 5 so they can meet in person. As you scroll it tells a story: a 3D film, a group chat that never becomes a plan, a week where free time never lines up, the overlap that fixes it, and single dots that join into the Mingle Dots logo. Then how it works, circles, safety, founding members and questions.">
+<meta name="description" content="Post when you’re free. People nearby who are free then too become your group of 3 to 5. No host. For friends, not dates.">
+<meta property="og:title" content="Make friends without planning it"><meta property="og:description" content="Post when you’re free. People nearby who are free then too become your group of 3 to 5."><meta property="og:image" content="https://mingledots.com/img/share.jpg"><meta property="og:type" content="website"><meta name="theme-color" content="#12081A">
+<link rel="icon" href="img/favicon.png"><link rel="preload" href="fonts/tiktoksans-800ExtraBold.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+.stores{display:flex;flex-wrap:wrap;gap:12px}.st{display:inline-flex;align-items:center;gap:13px;min-height:66px;padding:9px 26px 9px 20px;border-radius:33px;background:var(--gold);color:var(--plum);text-decoration:none;font-weight:800;font-size:20px;line-height:1.08;letter-spacing:-.02em;transition:transform .35s var(--ease)}.st svg{width:28px;height:28px;flex:none}.st small{display:block;font-size:13px;font-weight:700;letter-spacing:0}.st:not(.off):hover{transform:translateY(-3px)}.st:not(.off):active{transform:scale(.97)}
+.st.off{background:rgba(247,242,249,.13);color:rgba(255,246,230,.82);cursor:default}
+.huge{font-size:clamp(58px,13vw,230px);line-height:.86;letter-spacing:-.06em}
+.pin{position:relative}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+/* hero: words and film each get their own space */
+.hero{position:relative;height:calc(100svh - 68px);min-height:600px;max-height:1050px;overflow:clip;--h:min(100%,56vw)}
+.film{position:absolute;right:0;top:50%;height:var(--h);aspect-ratio:16/9;transform:translateY(-50%)}.film video{width:100%;height:100%;object-fit:cover}
+.film::after{content:"";position:absolute;inset:-1px;background:linear-gradient(90deg,var(--night) 0,var(--night) 24%,rgba(18,8,26,.72) 33%,transparent 41%),linear-gradient(var(--night),transparent 9%,transparent 88%,var(--night))}
+.say{position:absolute;z-index:2;left:var(--pad);top:50%;transform:translateY(-50%);width:35vw}h1{font-size:clamp(44px,5.1vw,96px);line-height:.92;letter-spacing:-.055em}h1 span{display:block;overflow:clip;padding-bottom:.14em;margin-bottom:-.14em}h1 b{display:block;white-space:nowrap;animation:up 1s var(--ease) backwards}h1 span:nth-child(2) b{animation-delay:.09s}h1 span:nth-child(3) b{animation-delay:.18s}@keyframes up{from{transform:translateY(105%)}}
+.say p{margin:22px 0 28px;font-size:clamp(18px,1.45vw,22px);line-height:1.45;color:var(--soft);max-width:22em}.say .stores{flex-direction:column;align-items:flex-start}
+.pause{position:absolute;right:var(--pad);top:20px;z-index:3;width:44px;height:44px;padding:0;border-radius:22px;border:0;background:rgba(18,8,26,.6);cursor:pointer}.pause::before{content:"";box-sizing:border-box;display:block;width:12px;height:14px;margin:auto;border:solid #fff;border-width:0 4px}.pause.off::before{border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff;width:0}
+.herost{display:none}
+/* story */
+.stage{background:var(--night)}.ln{position:absolute;left:var(--pad);right:var(--pad);top:clamp(84px,12vh,150px);text-align:center;font-weight:800;font-size:clamp(40px,min(7vw,12vh),126px);line-height:.93;letter-spacing:-.05em;text-wrap:balance;will-change:transform,opacity}
+.talk{height:500vh}.talk .stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:5vw;padding:68px var(--pad) 0}.talk .side{position:relative;height:46vh}.talk .ln{left:0;right:0;top:50%;translate:0 -50%;text-align:left;font-size:clamp(40px,min(5.9vw,11vh),112px)}
+.chat{justify-self:center;width:min(440px,100%);height:min(74svh,720px);background:var(--milk);color:var(--plum);border-radius:44px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 10px #22102B}.chat header{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1.5px solid rgba(44,21,53,.1);font-weight:800;font-size:19px;letter-spacing:-.02em;line-height:1.2}.chat header small{display:block;font-size:14px;font-weight:500;color:var(--ink2);letter-spacing:0}
+.fc{display:flex}.fc i,.wr i{font-style:normal;display:grid;place-items:center;font-weight:800;color:#fff}.fc i{width:36px;height:36px;border-radius:12px;border:2.5px solid var(--milk);font-size:15px}.fc i+i{margin-left:-10px}
+.log{flex:1;position:relative;overflow:hidden}.log ul{position:absolute;left:0;right:0;top:0;padding:14px 18px;will-change:transform}.log li{max-width:82%;margin:0 0 9px;will-change:transform,opacity;transform-origin:0 100%}.log li b{display:block;font-size:13.5px;font-weight:700;color:var(--ink2);margin:0 0 3px 14px}.log li span{display:inline-block;padding:10px 16px 11px;border-radius:22px 22px 22px 7px;background:#E7DCEC;font-size:18px;line-height:1.3}.log li.me{margin-left:auto;text-align:right;transform-origin:100% 100%}.log li.me span{background:var(--gold);border-radius:22px 22px 7px 22px;text-align:left;font-weight:700}.log li.d{max-width:none;text-align:center;font-size:14px;font-weight:700;color:var(--ink2);padding:9px 0 3px}.log li.d.big{font-size:17px;color:var(--plum);padding:26px 0 14px}.log li.seen{max-width:none;text-align:right;font-size:14px;color:var(--ink2);padding-right:6px}
+.week{height:640vh}.grid{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(26px,5vh,60px);max-width:1180px;margin:0 auto}.ax{position:relative;height:34px;margin-left:70px;font-weight:700;font-size:16px;color:var(--soft)}.ax ul{position:absolute;inset:0;display:flex}.ax li{flex:1}
+.wr{position:relative;display:flex;align-items:center;gap:16px;height:clamp(50px,8.6vh,82px);will-change:transform,opacity}.wr .av{position:relative;flex:none;width:54px;height:54px;max-height:92%;aspect-ratio:1}.wr .av>*{position:absolute;inset:0;width:100%;height:100%;border-radius:32%;object-fit:cover}.wr i{font-size:20px}.wr .tr{position:relative;flex:1;height:74%;border-radius:20px;background:rgba(247,242,249,.07)}.wr em{position:absolute;top:0;bottom:0;border-radius:20px;will-change:left,width}
+.scan{position:absolute;left:70px;right:0;top:34px;bottom:0;pointer-events:none}.scan b,.scan u{position:absolute;top:-4px;bottom:-4px}.scan b{width:4px;border-radius:2px;background:#fff;opacity:0}.scan u{left:33.333%;width:33.333%;border-radius:26px;border:5px solid var(--gold);background:rgba(255,194,77,.2);transform-origin:50% 0}
+.iwe{height:520vh}.ln.tag{color:var(--gold)}.iwe svg{position:absolute;left:50%;bottom:clamp(20px,7vh,90px);width:min(94vw,calc(58vh*1.5));aspect-ratio:1.5;transform:translateX(-50%);overflow:visible}
+.pic img{width:100%;height:min(92svh,900px);object-fit:cover;object-position:50% 30%}
+/* three moves */
+.moves{background:var(--gold)}.mv{position:sticky;top:0;margin-bottom:45vh;height:100vh;height:100svh;overflow:clip;padding:0 var(--pad)}.mv:last-child{margin-bottom:0}.mv .in2{position:absolute;inset:0;will-change:transform}
+.mv h2{position:absolute;left:var(--pad);top:clamp(84px,13vh,150px);font-size:clamp(84px,19.5vw,350px);line-height:.8;letter-spacing:-.07em;white-space:nowrap;will-change:transform}
+.mv p{position:absolute;left:var(--pad);bottom:clamp(40px,9vh,100px);width:min(15.5em,36vw);font-size:clamp(21px,2.2vw,36px);line-height:1.18;font-weight:700;letter-spacing:-.02em}
+.mv img{position:absolute;right:clamp(40px,9vw,160px);top:104px;height:calc(100vh - 144px);height:calc(100svh - 144px);width:auto;aspect-ratio:760/1648;border-radius:13%/6%;box-shadow:0 0 0 9px #0C0610,0 40px 80px rgba(20,5,28,.4);will-change:transform}
+.m1{background:var(--gold);color:var(--plum)}.m2{background:#8E4FA0;color:#fff}.m3{background:var(--pink);color:#fff}
+/* circles */
+.circ{background:var(--milk);color:var(--plum);padding:clamp(80px,12vw,190px) 0;overflow:clip}.circ h2{padding:0 var(--pad);margin-bottom:clamp(36px,5vw,80px)}
+.mq{display:flex;gap:.5em;width:max-content;font-weight:800;font-size:clamp(42px,7.4vw,128px);line-height:1.28;letter-spacing:-.05em;will-change:transform}.mq li{display:flex;align-items:center;gap:.22em;white-space:nowrap}.mq img{width:.86em;height:.86em}
+.circ p{padding:0 var(--pad);margin-top:clamp(30px,4vw,60px);font-size:clamp(19px,1.7vw,26px);max-width:32em}
+/* safety */
+.safe{background:var(--plum);padding:clamp(110px,16vw,260px) var(--pad)}.safe h2{font-size:clamp(46px,8vw,146px);line-height:.95;letter-spacing:-.055em;text-wrap:wrap}.js .safe h2 i{opacity:.16}.safe h2 i{font-style:normal;transition:opacity .5s var(--ease)}.js .safe h2 i.on{opacity:1}
+.safe p{margin-top:44px;font-weight:700;font-size:18px}.safe p a{margin-right:26px;display:inline-block;padding:8px 0;text-underline-offset:5px}
+/* founders */
+.fnd{background:var(--night);padding:clamp(100px,12vw,190px) var(--pad);perspective:1400px;text-align:center;overflow:clip}.fnd .big{text-wrap:balance;max-width:none;margin:clamp(26px,3vw,48px) auto 0;font-size:clamp(23px,2.7vw,44px);line-height:1.28;letter-spacing:-.02em;font-weight:700;max-width:23em}
+.gets{max-width:1000px;margin:0 auto;text-align:left}.gets h3{font-size:clamp(34px,4.6vw,76px);margin-bottom:clamp(14px,2vw,30px)}.gets li{padding:clamp(18px,2vw,28px) 0;border-top:1.5px solid rgba(255,246,230,.2);font-weight:800;font-size:clamp(25px,3vw,48px);line-height:1.1;letter-spacing:-.035em}.gets li span{display:block;margin-top:8px;font-size:clamp(17px,1.4vw,21px);font-weight:500;letter-spacing:0;line-height:1.45;color:var(--soft)}.gets li.star{color:var(--gold)}
+.ask{margin-top:clamp(70px,9vw,140px)}.ask .btn{margin-top:34px;min-height:72px;font-size:22px;padding:0 44px;border-radius:36px}
+.deal{margin-top:34px}.deal span{display:inline-block;background:var(--gold);color:var(--plum);font-weight:800;font-size:clamp(17px,1.4vw,21px);line-height:1.2;padding:11px 20px;border-radius:24px}.deal div{display:flex;justify-content:center;align-items:baseline;gap:.16em;font-weight:800;letter-spacing:-.06em;line-height:1;font-size:clamp(104px,13vw,210px);color:var(--gold);margin-top:14px}.deal s{font-size:.44em;letter-spacing:-.03em;color:var(--soft);text-decoration-thickness:.06em;text-decoration-color:var(--pink)}.deal small{display:block;color:var(--soft);font-size:17px;margin-top:8px}
+.wall{background:var(--gold);color:var(--plum);padding:clamp(80px,11vw,180px) var(--pad)}.wall>p{margin:26px 0 clamp(34px,5vw,70px);font-size:clamp(21px,2.2vw,36px);line-height:1.3;font-weight:700;letter-spacing:-.02em;max-width:21em}
+.fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(96px,12.5vw,190px),1fr));gap:clamp(12px,1.6vw,26px)}.fr>*{aspect-ratio:1;border-radius:30%;border:3px dashed rgba(44,21,53,.34);display:grid;place-items:center;text-align:center;font-weight:800;font-size:clamp(16px,1.5vw,24px);line-height:1.1;letter-spacing:-.02em;padding:8px;text-decoration:none;overflow-wrap:anywhere}.fr .on{border:0;background:var(--plum);color:#fff}.fr a{border:0;background:var(--plum);color:var(--gold);box-shadow:0 0 0 8px rgba(44,21,53,.16);transition:transform .35s var(--ease)}.fr a:hover{transform:scale(1.05) rotate(-2deg)}
+.pass{position:relative;width:min(620px,86vw);aspect-ratio:1.58;margin:clamp(44px,6vw,90px) auto;border-radius:clamp(28px,4vw,48px);padding:clamp(22px,3vw,44px);text-align:left;background:linear-gradient(140deg,#FFE08A,#FFC24D 52%,#EFA024);color:var(--plum);display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 70px 120px -30px rgba(255,170,40,.4);will-change:transform}
+.pass::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%) calc(var(--s,0)*1%) 0/300% 100% no-repeat}.pass div{display:flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(17px,1.7vw,24px);letter-spacing:-.02em}.pass div img{width:clamp(46px,5vw,68px);background:var(--plum);border-radius:30%;padding:6px}.pass strong{font-size:clamp(42px,6.2vw,86px);line-height:.88;letter-spacing:-.055em;font-weight:800}
+.fnd .touch{margin:30px auto 0;font-size:17px;color:var(--soft)}.fnd .touch a{text-underline-offset:4px}
+.faq{background:var(--milk);color:var(--plum);padding:clamp(72px,9vw,140px) var(--pad);display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,90px)}.faq h2{font-size:clamp(42px,5vw,76px)}
+.faq details{border-bottom:2px solid rgba(44,21,53,.12)}.faq summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font-weight:800;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em;line-height:1.2;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:32px;font-weight:500}.faq details[open] summary::after{content:"–"}.faq details p{padding:0 40px 24px 0;color:var(--ink2);max-width:60ch}
+.faq .w{margin-top:18px;color:var(--ink2)}@media(max-width:900px){.faq{grid-template-columns:minmax(0,1fr)}}
+.faq h2{font-size:clamp(56px,5.6vw,104px);line-height:.88;letter-spacing:-.06em}
+/* the question back to you */
+.last{background:var(--night);padding:clamp(80px,11vh,150px) var(--pad) clamp(40px,6vw,90px)}.lastpic{height:min(70svh,680px);width:100%;object-fit:cover;object-position:50% 66%}
+.slot{margin:clamp(34px,5vw,70px) 0 clamp(30px,4vw,56px);max-width:1100px}.slot output{display:block;font-weight:800;font-size:clamp(30px,4.6vw,78px);letter-spacing:-.045em;line-height:1}.track{position:relative;height:84px;margin-top:30px;border-radius:42px;background:rgba(247,242,249,.16);touch-action:none}.fill{position:absolute;top:0;bottom:0;border-radius:42px;background:var(--gold)}.hd{position:absolute;top:0;width:84px;height:84px;margin-left:-42px;border:0;border-radius:42px;background:var(--milk);cursor:grab;box-shadow:0 10px 26px rgba(0,0,0,.35);touch-action:none}.hd::after{content:"";position:absolute;inset:26px 32px;border:solid var(--plum);border-width:0 4px;border-radius:2px;opacity:.55}
+.hrs{display:flex;justify-content:space-between;padding:12px 42px 0;font-weight:700;font-size:15.5px;color:var(--soft)}.hrs span{width:0;display:flex;justify-content:center;white-space:nowrap}
+@media(max-width:1024px){.hero{height:auto;max-height:none;min-height:0;padding-bottom:16px;display:flex;flex-direction:column}.film{order:2}.herost{order:3}.pause{z-index:4}.say{position:static;transform:none;width:auto;padding:14px 20px 0}h1{font-size:clamp(40px,12.6vw,104px);line-height:.88}.say p{margin:12px 0 0;font-size:clamp(16.5px,2.6vw,22px);line-height:1.38}.say .stores{display:none}
+.film{position:relative;right:auto;top:auto;transform:none!important;width:100%;height:auto;aspect-ratio:1/1;overflow:hidden}.film video{position:absolute;left:0;top:-73vw;height:216.4vw}.film::after{inset:0;background:linear-gradient(var(--night),transparent 7%,transparent 93%,var(--night))}
+.herost{display:block;padding:8px 14px 0}.herost .stores{flex-wrap:nowrap;gap:8px}.herost .st{flex:1;padding:8px 14px 8px 13px;gap:9px;font-size:16.5px;min-height:60px}.herost .st small{font-size:11.5px}.herost .st svg{width:23px;height:23px}.pause{top:auto;bottom:104px;right:10px}
+.talk .stage{display:flex;flex-direction:column;justify-content:flex-start;gap:14px;padding:76px 16px 0}.talk .side{width:100%;height:clamp(118px,max(19vh,27vw),270px);flex:none}.talk .ln{text-align:center;font-size:clamp(33px,9.4vw,84px)}.chat{flex:1;width:min(100%,520px);height:auto;min-height:0;margin-bottom:18px;border-radius:34px;box-shadow:0 0 0 7px #22102B}
+.week .ln{font-size:clamp(37px,10.6vw,92px);top:80px}.ax{margin-left:52px;font-size:13.5px;height:26px}.wr{gap:10px;height:clamp(46px,8.2vh,86px)}.wr .av{width:42px;height:42px}.wr i{font-size:17px}.wr em,.wr .tr{border-radius:14px}.scan{left:52px;top:26px}
+.iwe .ln{top:88px;font-size:clamp(42px,12.4vw,104px)}.iwe svg{bottom:19vh}
+.mv h2{top:88px;font-size:20vw}.mv p{width:auto;right:20px;bottom:auto;top:calc(104px + 16vw);font-size:clamp(18px,4.9vw,30px);max-width:19em}.mv img{right:auto;left:0;right:0;margin:0 auto;--t:calc(124px + 16vw + clamp(66px,17.6vw,108px));top:var(--t);height:calc(100vh - var(--t) - 26px);height:calc(100svh - var(--t) - 26px);box-shadow:0 0 0 6px #0C0610,0 24px 50px rgba(20,5,28,.4)}
+.fr{grid-template-columns:repeat(3,minmax(0,1fr))}.wall h2{font-size:12.4vw}.ask .btn{width:100%}.last .stores .st{width:100%}.track,.hd{height:68px}.hd{width:68px;margin-left:-34px}.hd::after{inset:21px 25px}.hrs{padding:12px 34px 0}}
+@media(max-width:1024px){.top nav{display:none}.top details{display:block}.top>.btn{display:none}}
+@media(prefers-reduced-motion:reduce){.js .safe h2 i{opacity:1}}
+</style></head><body>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="nav" id="nav">
-  <div class="bar">
-    <a class="brand" href="#top" aria-label="Mingle Dots, back to top"><img src="assets/img/logo-mark.png" alt="" width="32" height="32">Mingle Dots</a>
-    <ul class="links">
-      <li><a href="#how">How it works</a></li>
-            <li><a href="#safety">Safety</a></li>
-      <li><a href="#founders">Founding members</a></li>
-      <li><a href="#faq">Questions</a></li>
-    </ul>
-    <div class="nav-end">
-      <a class="signin" href="/app/">Sign in</a>
-      <a class="get" href="#get">Get the app</a>
-      <button class="menu-btn" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span><span></span></button>
-    </div>
-  </div>
-</header>
-<nav class="sheet" id="sheet" aria-label="Menu">
-  <a href="#how">How it works</a>
-  <a href="#safety">Safety</a>
-  <a href="#founders">Founding members</a>
-  <a href="#faq">Questions</a>
-  <a href="/app/">Sign in</a>
-  <a class="btn btn-gold" href="#get">Get the app</a>
-</nav>
-
+<header class="top"><a class="brand" href="#top"><img src="img/logo-mark.png" alt="" width="40" height="40">Mingle Dots</a><nav aria-label="Main"><a href="#story">Our story</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#founders">Founding members</a><a href="#faq">FAQ</a></nav>
+<a class="in" href="/app/">Sign in</a><a class="btn s" href="#get">Get the app</a>
+<details><summary>Menu</summary><div><a href="#story">Our story</a><a href="#how">How it works</a><a href="#app">See the app</a><a href="#safety">Safety</a><a href="#founders">Founding members</a><a href="#faq">FAQ</a><a href="#get">Get the app</a></div></details></header>
 <main id="main">
+<section class="hero" id="top"><div class="film" id="film"><video id="v" muted loop playsinline aria-label="Five people are each free one evening at different times. Their times overlap from 7 to 9, they become a group, pick a café and meet."></video></div>
+<div class="say"><h1><span><b>Make friends</b></span><span><b>without</b></span><span><b>planning it</b></span></h1><p>You’re free. So are people near you. We bring your free time together.</p><div class="stores"><a class="st" href="https://play.google.com/store/apps/details?id=com.digitalfosters.mingledots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4c0 .7.8 1.1 1.4.7l15.3-9.2a.8.8 0 0 0 0-1.4L5.4 2.1C4.8 1.7 4 2.1 4 2.8z" fill="currentColor"/></svg><span><small>Get it on</small>Google Play</span></a><span class="st off" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="1.6" width="12" height="20.8" rx="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.4 19h3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Coming soon to the</small>App Store</span></span></div></div><button class="pause" id="pz" type="button" aria-label="Pause film"></button><div class="herost"><div class="stores"><a class="st" href="https://play.google.com/store/apps/details?id=com.digitalfosters.mingledots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4c0 .7.8 1.1 1.4.7l15.3-9.2a.8.8 0 0 0 0-1.4L5.4 2.1C4.8 1.7 4 2.1 4 2.8z" fill="currentColor"/></svg><span><small>Get it on</small>Google Play</span></a><span class="st off" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="1.6" width="12" height="20.8" rx="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.4 19h3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Coming soon to the</small>App Store</span></span></div></div></section>
 
-<section class="story" id="story" aria-label="How Mingle Dots works">
-  <span class="anchor" id="how" style="top:22%"></span>
-  <div class="stage">
-    <div class="sky" aria-hidden="true"></div>
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <div class="layer hero-l" data-in="0" data-out="0.15">
-      <h1>Your next friends are free when you are.</h1>
-      <p>Post your free hours. Nobody organises anything, there is no host: a small group nearby forms automatically.</p>
-      <div class="cta">
-        <a class="btn btn-gold" href="#get"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5Z" fill="currentColor"/></svg>Get it on Google Play</a>
-      </div>
-      <span class="scroll-hint" aria-hidden="true">Scroll</span>
-    </div>
-    <div class="layer step-l" data-in="0.17" data-out="0.37">
-      <span class="n">1</span><h2>Post when you’re free.</h2><p>Pick a day. Drag the ring to your hours.</p>
-    </div>
-    <div class="layer step-l" data-in="0.39" data-out="0.6">
-      <span class="n">2</span><h2>Your group forms automatically.</h2><p>No host. 3 to 5 people nearby, free at the same time.</p>
-    </div>
-    <div class="layer step-l" data-in="0.62" data-out="0.82">
-      <span class="n">3</span><h2>Say hi. Then meet.</h2><p>A public spot, picked for everyone.</p>
-    </div>
-    <div class="layer end-l" data-in="0.86" data-out="1">
-      <h2>It’s on.</h2><p>For friendship, not dating. Your first month includes 10 free meetups.</p>
-      <a class="btn btn-gold" href="#get">Get the app</a>
-    </div>
-    <div class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="texs" aria-hidden="true">
-      <img class="tex-screen" src="assets/img/app-post.webp" alt="" width="390" height="844">
-      <img class="tex-screen" src="assets/img/app-group.webp" alt="" width="390" height="844">
-      <img class="tex-screen" src="assets/img/app-chat.webp" alt="" width="390" height="844">
-    </div>
-  </div>
-</section>
+<section class="pin talk" id="story" aria-label="The problem"><div class="stage"><div class="side"><p class="ln" data-t="0 0 .6 .66">You know this chat.</p><p class="ln" data-t=".76 .83 2 3">Nobody said no. Your free time just never lined up.</p></div>
+<div class="chat"><header><div class="fc" aria-hidden="true"><i style="background:#8E4FA0">M</i><i style="background:#3D8BD9">D</i><i style="background:#E85A88">P</i><i style="background:#2F9E75">S</i></div><div>The old gang<small>You and 4 others</small></div></header><div class="log"><ul id="lg">
+<li class="d">Monday</li><li><b>Maya</b><span>we need to catch up!!</span></li><li class="me"><span>YES. when?</span></li><li class="d">Tuesday</li><li><b>Dan</b><span>thursday?</span></li><li><b>Priya</b><span>working till 9 :(</span></li><li class="d">Wednesday</li><li class="me"><span>sunday then?</span></li><li><b>Dan</b><span>family thing, sorry</span></li><li><b>Maya</b><span>next week?</span></li><li><b>Priya</b><span>next week for sure</span></li><li class="d big">Three weeks later</li><li class="me"><span>so… are we ever meeting?</span></li><li class="seen">Seen by everyone</li></ul></div></div></div></section>
 
-<section class="reel" aria-labelledby="reel-h">
-  <h2 class="reel-h" id="reel-h">Coffee. Walks. Dinner. Board games.</h2>
-  <div class="row r1" aria-hidden="true"><div class="track">
-    <img src="assets/photos/p04-800.webp" alt=""><img src="assets/photos/p06-800.webp" alt=""><img src="assets/photos/p02-800.webp" alt=""><img src="assets/photos/p05-800.webp" alt=""><img src="assets/photos/p10-800.webp" alt="">
-    <img src="assets/photos/p04-800.webp" alt=""><img src="assets/photos/p06-800.webp" alt=""><img src="assets/photos/p02-800.webp" alt=""><img src="assets/photos/p05-800.webp" alt=""><img src="assets/photos/p10-800.webp" alt="">
-  </div></div>
-  <div class="row r2" aria-hidden="true"><div class="track">
-    <img src="assets/photos/p03-800.webp" alt=""><img src="assets/photos/p08-800.webp" alt=""><img src="assets/photos/hero-1280.webp" alt=""><img src="assets/photos/p12-800.webp" alt=""><img src="assets/photos/p11-800.webp" alt="">
-    <img src="assets/photos/p03-800.webp" alt=""><img src="assets/photos/p08-800.webp" alt=""><img src="assets/photos/hero-1280.webp" alt=""><img src="assets/photos/p12-800.webp" alt=""><img src="assets/photos/p11-800.webp" alt="">
-  </div></div>
-  <p class="reel-sub">Small enough that everyone talks.</p>
-</section>
+<section class="pin week" aria-label="Why it never works, and what we do about it"><div class="stage">
+<p class="ln" data-t="-1 0 .27 .31">You’re free at 7. She’s free at 9. He’s free on Sunday.</p><p class="ln" data-t=".33 .38 .45 .49">So you stay in. Again.</p><p class="ln" data-t=".53 .59 .71 .75">But someone nearby is free exactly when you are.</p><p class="ln" data-t=".79 .85 2 3">That little overlap is what we look for.</p>
+<div class="grid" id="gd" aria-hidden="true"><div class="ax"><ul id="a0"><li>Mon</li><li>Tue</li><li>Wed</li><li>Thu</li><li>Fri</li><li>Sat</li><li>Sun</li></ul><ul id="a1"><li>5 PM</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li></ul></div><div class="wr"><div class="av"><i style="background:#FFC24D;color:#2C1535;font-size:15px">You</i></div><div class="tr"><em style="background:#FFC24D"></em></div></div><div class="wr"><div class="av"><i style="background:#8E4FA0">M</i><img src="img/f-ben.webp" alt=""></div><div class="tr"><em style="background:#8E4FA0"></em></div></div><div class="wr"><div class="av"><i style="background:#3D8BD9">D</i><img src="img/f-cleo.webp" alt=""></div><div class="tr"><em style="background:#3D8BD9"></em></div></div><div class="wr"><div class="av"><i style="background:#E85A88">P</i><img src="img/f-nora.webp" alt=""></div><div class="tr"><em style="background:#E85A88"></em></div></div><div class="wr"><div class="av"><i style="background:#2F9E75">S</i><img src="img/f-leo.webp" alt=""></div><div class="tr"><em style="background:#2F9E75"></em></div></div><div class="scan"><b id="sc"></b><u id="ov"></u></div></div></div></section>
 
-<section class="sec chips-sec" id="safety" aria-labelledby="safe-h">
-  <div class="wrap">
-    <h2 class="h2" id="safe-h">Safe by design.</h2>
-    <ul class="chips">
-      <li><b>18+</b><span>Adults only</span></li>
-      <li><b>Public</b><span>Places only</span></li>
-      <li><b>Private</b><span>Location never stored</span></li>
-      <li><b>Block</b><span>Anyone, any time</span></li>
-      <li><b>Leave</b><span>Whenever you need</span></li>
-    </ul>
-  </div>
-</section>
+<section class="pin iwe" aria-label="Dots become a group: the Mingle Dots logo"><div class="stage"><p class="ln" data-t="-1 0 .24 .28">Every i starts with a dot.</p><p class="ln" data-t=".33 .39 .52 .56">Then someone else is free too.</p><p class="ln" data-t=".61 .67 .79 .83">Free at the same time.<br>That’s Mingle&nbsp;Dots.</p><p class="ln tag" data-t=".87 .93 2 3">We connect the dots.</p>
+<svg id="we" viewBox="0 0 384 256" aria-hidden="true"><defs><linearGradient id="gg" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FFE39A"/><stop offset="1" stop-color="#F5A623"/></linearGradient></defs><g id="wg"><g id="wb" fill="none" stroke="#FFF6E6" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path id="w0"/><path id="w1"/><path id="w2"/></g><circle id="g1" fill="#FFF6E6" r="24"/><circle id="g2" fill="#FFF6E6" r="24"/><circle id="hc" fill="#12081A" r="35"/><circle id="g0" fill="url(#gg)" r="28"/></g></svg></div></section>
 
-<section class="founders" id="founders" aria-labelledby="found-h">
-  <div class="wrap">
-    <div class="fgrid">
-      <div>
-        <span class="badge"><img src="assets/img/founding-badge.svg" alt="" width="36" height="36">Founding Member Pass</span>
-        <h2 class="h2" id="found-h">Be one of the first 1,000.</h2>
-        <p class="intro">Premium for life. Your name on the wall. First in every new city.</p>
-        <figure class="fphoto"><img src="assets/photos/p12-1400.webp" srcset="assets/photos/p12-800.webp 800w, assets/photos/p12-1400.webp 1400w" sizes="(max-width: 1060px) 100vw, 48vw" alt="Six friends sharing a meal at a rooftop table under bunting" loading="lazy"></figure>
-      </div>
-      <div>
-        <div class="pass" data-tilt>
-          <div class="tiers">
-            <div class="tier now" id="tier49"><small>Passes 1 to 100</small><strong>$49 CAD</strong><span>one time, plus tax</span></div>
-            <div class="tier" id="tier99"><small>Passes 101 to 1,000</small><strong>$99 CAD</strong><span>one time, plus tax</span></div>
-          </div>
-          <div class="seats" id="seats" hidden>
-            <div class="row"><span id="seats-left"></span><span id="seats-then"></span></div>
-            <div class="track"><b id="seats-fill"></b></div>
-          </div>
-          <a class="btn" href="founders/">Become a founding member</a>
-          <p class="fine">$49 CAD plus tax for passes 1 to 100, then $99 CAD plus tax. Full refund within 15 days for passes bought here. Read the <a href="founders/terms.html">pass terms</a>.</p>
-        </div>
-        <p class="why">A one-time purchase, not a donation or an investment. Made by Digital Fosters in Waterloo, Ontario.</p>
-      </div>
-    </div>
-    <div class="wall" aria-labelledby="wall-h2">
-      <div class="wall-top">
-        <h3 id="wall-h2">The Founders wall</h3>
-        <p id="wall-note">Founding members who choose to appear show here with their first name and photo. The wall opens once the first 8 join it.</p>
-      </div>
-      <ul class="dots" id="dots"></ul>
-    </div>
-  </div>
-</section>
+<div class="pic"><picture><source media="(max-width:700px)" srcset="photos/hero-m-1080.webp"><img src="photos/hero-1920.webp" width="1920" height="1280" loading="lazy" alt="Five people laughing together over dinner"></picture></div>
 
-<section class="sec" id="faq" aria-labelledby="faq-h">
-  <div class="wrap faq">
-    <h2 class="h2" id="faq-h">Questions</h2>
-    <div class="qa">
-      <details><summary>Is Mingle Dots a dating app?</summary><p>No. It’s for friendship and company, in small groups of 3 to 5 people. Groups meet in public places.</p></details>
-            <details><summary>What if nobody else is free when I am?</summary><p>Your free time stays posted until it starts. If no group forms, nothing is used and you can post another time.</p></details>
-      <details><summary>How much does it cost?</summary><p>Posting is always free. Your first month includes 10 free meetups, then you get 2 free meetups each month. After that a meetup is 5 coins, used only if your group meets, or you can go unlimited with Premium.</p></details>
-      <details><summary>Do you track my location?</summary><p>No. Your location is read once, only when you tap I’m here at check-in, to confirm you’re within 200 metres of the place. It’s never stored or shared, and a code from your group works instead.</p></details>
-            <details><summary>What is the Founding Member Pass?</summary><p>A one-time purchase for the first 1,000 members. It gives Premium for the life of the service, a founding badge, an optional spot on the Founders wall and early access in new cities. Passes 1 to 100 are $49 CAD plus tax and 101 to 1,000 are $99 CAD plus tax. Passes bought on this site can be refunded in full within 15 days.</p></details>
-          </div>
-  </div>
-</section>
+<section class="moves" id="how"><div class="mv m1" id="app"><div class="in2"><h2>Post it.</h2><p>Pick a day and drag the ring to your hours.</p><img src="img/app-post.webp" width="760" height="1648" alt="The app’s Add free time screen, set to Saturday evening"></div></div>
+<div class="mv m2"><div class="in2"><h2>It’s on.</h2><p>Three people overlap and your group forms by itself. Up to five can join.</p><img src="img/app-on.webp" width="760" height="1648" alt="The app’s home screen: It’s on, five people at Corner Café, 7:30 to 9:30 PM"></div></div>
+<div class="mv m3"><div class="in2"><h2>Say hi.</h2><p>Vote on a place nearby and chat before you go. There’s no host.</p><img src="img/app-hi.webp" width="760" height="1648" alt="The group’s chat in the app, everyone saying hi before they meet"></div></div></section>
 
-<section class="close" id="get" aria-labelledby="get-h">
-  <img class="close-photo" src="assets/photos/p07-1400.webp" srcset="assets/photos/p07-800.webp 800w, assets/photos/p07-1400.webp 1400w" sizes="100vw" alt="" loading="lazy">
-  <div class="wrap">
-    <h2 class="h2" id="get-h">When are you free next?</h2>
-    <p>Post it in Mingle Dots. If a few people nearby are free then too, you’ll have plans.</p>
-    <div class="cta">
-      <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.digitalfosters.mingledots" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5Z" fill="currentColor"/></svg>Get it on Google Play</a>
-      <span class="btn btn-line" aria-disabled="true">iPhone coming soon</span>
-    </div>
-  </div>
-</section>
+<section class="circ"><h2 class="huge">Find your people</h2><ul class="mq"><li><img src="img/i/pin.webp" alt="">New in Town</li><li><img src="img/i/grad.webp" alt="">Students</li><li><img src="img/i/bottle.webp" alt="">Parents</li><li><img src="img/i/laptop.webp" alt="">Remote Workers</li><li aria-hidden="true"><img src="img/i/pin.webp" alt="">New in Town</li><li aria-hidden="true"><img src="img/i/grad.webp" alt="">Students</li><li aria-hidden="true"><img src="img/i/bottle.webp" alt="">Parents</li><li aria-hidden="true"><img src="img/i/laptop.webp" alt="">Remote Workers</li><li aria-hidden="true"><img src="img/i/pin.webp" alt="">New in Town</li><li aria-hidden="true"><img src="img/i/grad.webp" alt="">Students</li><li aria-hidden="true"><img src="img/i/bottle.webp" alt="">Parents</li><li aria-hidden="true"><img src="img/i/laptop.webp" alt="">Remote Workers</li></ul><ul class="mq"><li><img src="img/i/rocket.webp" alt="">Founders</li><li><img src="img/i/paws.webp" alt="">Pet Parents</li><li><img src="img/i/ramen.webp" alt="">Food Explorers</li><li aria-hidden="true"><img src="img/i/rocket.webp" alt="">Founders</li><li aria-hidden="true"><img src="img/i/paws.webp" alt="">Pet Parents</li><li aria-hidden="true"><img src="img/i/ramen.webp" alt="">Food Explorers</li><li aria-hidden="true"><img src="img/i/rocket.webp" alt="">Founders</li><li aria-hidden="true"><img src="img/i/paws.webp" alt="">Pet Parents</li><li aria-hidden="true"><img src="img/i/ramen.webp" alt="">Food Explorers</li></ul><ul class="mq"><li><img src="img/i/books.webp" alt="">Book Lovers</li><li><img src="img/i/soccer.webp" alt="">Sports &amp; Games</li><li><img src="img/i/sunrise.webp" alt="">Seniors</li><li><img src="img/i/pin.webp" alt="">New in Town</li><li aria-hidden="true"><img src="img/i/books.webp" alt="">Book Lovers</li><li aria-hidden="true"><img src="img/i/soccer.webp" alt="">Sports &amp; Games</li><li aria-hidden="true"><img src="img/i/sunrise.webp" alt="">Seniors</li><li aria-hidden="true"><img src="img/i/pin.webp" alt="">New in Town</li><li aria-hidden="true"><img src="img/i/books.webp" alt="">Book Lovers</li><li aria-hidden="true"><img src="img/i/soccer.webp" alt="">Sports &amp; Games</li><li aria-hidden="true"><img src="img/i/sunrise.webp" alt="">Seniors</li><li aria-hidden="true"><img src="img/i/pin.webp" alt="">New in Town</li></ul><p>Join a circle and post just for them, or keep it open to everyone. Can’t find yours? Start it.</p></section>
+
+<section class="safe" id="safety"><h2 id="sf">We only meet in public. Your exact location is never shared. Leave whenever you like. Block anyone. 18 and over. Friends, not dates.</h2><p><a href="https://mingledots.com/child-safety">Child safety standards</a><a href="https://mingledots.com/support">Help and support</a></p></section>
+
+<section class="fnd" id="founders"><h2 class="huge">Be there from the start</h2><p class="big">Every community you love began with a few people who showed up early. This one is starting now. Because of them, someone eating dinner alone tonight will have a table to go to.</p>
+<div class="pass" id="ps" aria-hidden="true"><div><img src="img/logo-mark.png" alt="">Mingle Dots</div><strong>Founding<br>member</strong></div>
+<div class="gets"><h3>What’s yours, for good</h3><ul><li>All of Premium<span>Unlimited meetups, message anyone new, and see who viewed your profile.</span></li><li class="star">Every Premium update we ever make<span>Whatever we add to Premium later is already yours. You’ll never pay for it.</span></li><li>The Founding member badge<span>On your profile, for everyone you meet.</span></li><li>Your name on the founders wall<span>Only if you’d like it there.</span></li><li>First into every new city<span>When we open somewhere new, you’re in before anyone.</span></li></ul></div>
+<div class="ask"><h2 class="huge">Will you be one of them?</h2><div class="deal" id="deal"><span>Early bird offer for the first 100</span><div><s aria-label="Later price 99 dollars">$99</s><b>$49</b></div><small>CAD plus tax. One payment, no monthly bill.</small></div><a class="btn" href="founders/index.html">Become a founding member</a><p class="touch">Want to invest, volunteer or partner with us? <a href="mailto:contact@digitalfosters.com?subject=Mingle%20Dots">contact@digitalfosters.com</a></p></div></section>
+
+<section class="wall" id="wall"><h2 class="huge">The people who went first</h2><p>Thank you. Every group that meets from here on started with you.</p><div class="fr" id="fr"><a href="founders/index.html">This one’s yours</a></div></section>
+
+<section class="faq" id="faq"><div><h2>Good questions</h2><p class="w">Something else? <a href="mailto:contact@digitalfosters.com">contact@digitalfosters.com</a></p></div><div>
+<details open><summary>Is this a dating app?</summary><p>No. It’s for making friends, in groups of 3 to 5.</p></details>
+<details><summary>Who organises it?</summary><p>Nobody. The app puts together people nearby who are free at the same time and up for the same thing. The group picks the place.</p></details>
+<details><summary>What if nobody else is free when I am?</summary><p>Your free time stays up until it starts. If no group forms, just post another time.</p></details>
+<details><summary>Do I have to talk before we meet?</summary><p>No, but there’s a group chat once it’s on, and a quick hi helps.</p></details>
+<details><summary>Can I leave a group?</summary><p>Yes, any time, and you don’t owe anyone a reason. Just try not to drop out last minute: three times in 60 days pauses new groups for two weeks. Leaving for safety never counts.</p></details>
+<details><summary>Do you track my location?</summary><p>No. If you tap “I’m here” at the meetup, your phone checks once that you’re within 200 metres. It isn’t stored. You can use a code from your group instead.</p></details>
+<details><summary>When is the iPhone app coming?</summary><p>Soon. Android is on Google Play now, and you can use Mingle Dots in your browser with the same account.</p></details>
+</div></section>
+<section class="last" id="get"><h2 class="huge">So, when are you free?</h2><div class="slot"><output id="sl">7 to 9 PM</output><div class="track" id="tr"><div class="fill" id="fi"></div><button type="button" class="hd" id="h0" role="slider" aria-label="Free from" aria-valuemin="5" aria-valuemax="11"></button><button type="button" class="hd" id="h1" role="slider" aria-label="Free until" aria-valuemin="5" aria-valuemax="11"></button></div><div class="hrs" aria-hidden="true"><span>5 PM</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span></div></div><div class="stores"><a class="st" href="https://play.google.com/store/apps/details?id=com.digitalfosters.mingledots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4c0 .7.8 1.1 1.4.7l15.3-9.2a.8.8 0 0 0 0-1.4L5.4 2.1C4.8 1.7 4 2.1 4 2.8z" fill="currentColor"/></svg><span><small>Get it on</small>Google Play</span></a><span class="st off" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="1.6" width="12" height="20.8" rx="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.4 19h3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><small>Coming soon to the</small>App Store</span></span></div></section>
+<img class="lastpic" src="photos/p12-1400.webp" width="1400" height="2100" loading="lazy" alt="Friends eating together on a rooftop">
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="credit">
-      <span>Made in Waterloo, Canada, by Digital Fosters. <a href="mailto:contact@digitalfosters.com">contact@digitalfosters.com</a></span><br>
-      <span>Photos from <a href="https://www.pexels.com" rel="noopener">Pexels</a> by cottonbro studio, RDNE Stock project, Ivan S, Vitaly Gariev, Cedric Fauntleroy, Pavel Danilyuk, Lukas Hartmann, ANTONI SHKRABA production and Ksenia Chernaya.</span>
-    </div>
-    <nav aria-label="Legal">
-      <a href="/privacy/">Privacy</a>
-      <a href="/terms/">Terms</a>
-      <a href="founders/terms.html">Founding pass terms</a>
-      <a href="/support/">Support</a>
-      <a href="/child-safety/">Child safety</a>
-      <a href="/delete-account/">Delete account</a>
-    </nav>
-  </div>
-</footer>
-
-<!-- Mingle Dots tracking with consent. Replace G-CNDGGZZ8LM and 1436171911604906.
+<footer class="end"><a class="brand" href="#top"><img src="img/logo-mark.png" alt="" width="40" height="40">Mingle Dots</a><div class="fl"><a href="#how">How it works</a><a href="#app">See the app</a><a href="#safety">Safety</a><a href="founders/index.html">Founding members</a><a href="#faq">FAQ</a><a href="https://mingledots.com/support">Help and support</a><a href="https://mingledots.com/child-safety">Child safety</a><a href="https://mingledots.com/privacy">Privacy Policy</a><a href="https://mingledots.com/terms">Terms of Service</a><a href="paid-terms.html">Paid features terms</a><a href="founders/terms.html">Founding pass terms</a><a href="https://mingledots.com/delete-account">Delete account</a></div>
+<small>Made in Waterloo, Canada, by <a href="https://digitalfosters.com/">Digital Fosters</a>. contact@digitalfosters.com<br>The people, names and places in the app screens are examples. Photos from Pexels by cottonbro studio, RDNE Stock project, Ivan S, Vitaly Gariev, Cedric Fauntleroy, Pavel Danilyuk, Lukas Hartmann, ANTONI SHKRABA production and Ksenia Chernaya.</small></footer>
+<script src="config.js"></script>
+<script>{
+const $=i=>document.getElementById(i),A=(q,r=document)=>[...r.querySelectorAll(q)],cl=x=>Math.max(0,Math.min(1,x)),seg=(p,a,b)=>cl((p-a)/(b-a)),io=x=>x*x*(3-2*x),out=x=>1-(1-x)**3,mix=(a,b,k)=>a+(b-a)*k,back=x=>x<=0?0:x>=1?1:1+2.2*(x-1)**3+1.2*(x-1)**2;
+// film
+const v=$('v'),pz=$('pz'),tall=matchMedia('(max-width:1024px)'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,lab=o=>{pz.classList.toggle('off',!!o);pz.setAttribute('aria-label',o?'Play film':'Pause film')};
+const load=()=>{const n=tall.matches?'tall':'wide';v.poster=`film/hero-${n}.jpg`;v.src=`film/hero-${n}.mp4`;if(!still)v.play().catch(()=>lab(1))};
+v.autoplay=!still;load();tall.addEventListener('change',load);if(still)lab(1);pz.onclick=()=>{if(v.paused)v.play();else v.pause()};v.onplay=()=>lab(0);v.onpause=()=>lab(1);
+const m=document.querySelector('.top details');m.addEventListener('click',e=>{if(e.target.tagName==='A')m.open=false});
+// words that light up
+const sf=$('sf');sf.innerHTML=sf.textContent.split(' ').map(w=>`<i>${w}</i>`).join(' ');const wd=A('i',sf);
+const pins=['talk','week','iwe'].map(c=>document.querySelector('.'+c)),lns=pins.map(e=>A('.ln',e).map(q=>[q,q.dataset.t.split(' ').map(Number)])),lg=$('lg'),li=A('li',lg),rows=A('.wr'),mv=A('.mv').map(e=>[e,e.firstElementChild,e.querySelector('h2'),e.querySelector('img')]),mq=A('.mq'),ps=$('ps'),film=$('film');
+let W,H,top={};const doc=e=>e.getBoundingClientRect().top+scrollY;
+function size(){W=innerWidth;H=pins[0].firstElementChild.clientHeight;top={pin:pins.map(e=>[doc(e),e.offsetHeight-H]),moves:doc($('how')),circ:doc(mq[0]),safe:doc(sf),sfh:sf.offsetHeight,fnd:doc(ps),lh:lg.parentElement.clientHeight,li:li.map(e=>e.offsetHeight+9)}}
+let last=-1;
+const lines=(L,p)=>L.forEach(([e,[a,b,c,d]])=>{const i=b<=0?1:out(seg(p,a,b)),o=seg(p,c,d);e.style.opacity=i*(1-o);e.style.visibility=i*(1-o)>.01?'visible':'hidden';e.style.transform=`translate3d(0,${(1-i)*60-o*60}px,0)`});
+// the week: [left, width] in percent, first as days, then as the hours of one evening
+const DAY=[[43.4,6.6],[50.4,6.4],[86,13.5],[15,12.5],[72,13]],HR=[[16.66,50],[0,66.66],[33.33,66.66],[16.66,66.66],[33.33,50]];
+const at=(x,y,t)=>[128+(x-128)*Math.cos(t)-(y-137)*Math.sin(t),137+(x-128)*Math.sin(t)+(y-137)*Math.cos(t)];
+const scene=[p=>{ // the chat
+  let h=28;li.forEach((e,i)=>{const s=-.075+i*.057+(i>=11?.03:0),k=back(seg(p,s,s+.04));h+=top.li[i]*cl(k*1.4);e.style.opacity=cl(k*2);e.style.transform=`scale(${.7+.3*k})`});lg.style.transform=`translate3d(0,${-Math.max(0,h-top.lh)}px,0)`},
+ p=>{ // the week
+  const m=io(seg(p,.5,.62)),dim=seg(p,.3,.37)*(1-seg(p,.5,.56)),lit=io(seg(p,.76,.86));
+  rows.forEach((e,i)=>{const inn=i?back(seg(p,.03+i*.03,.08+i*.03)):1,gone=i?io(seg(p,.42+i*.012,.48+i*.012)):0,come=i?out(seg(p,.5+i*.02,.58+i*.02)):0,sw=p>.49,x=!i?0:sw?(1-come)*W*.7:-gone*W*.9-(1-inn)*W*.5;e.style.transform=`translate3d(${x}px,0,0)`;e.style.opacity=!i?1:sw?cl(come*2):1-gone;
+   const b=e.lastElementChild.firstElementChild,a=e.firstElementChild,q=i&&sw?1:m;b.style.left=mix(DAY[i][0],HR[i][0],q)+'%';b.style.width=mix(DAY[i][1],HR[i][1],q)+'%';b.style.opacity=i?1-.7*dim:1;if(a.children[1])a.children[1].style.opacity=sw?1:0});
+  $('a0').style.opacity=1-seg(p,.49,.53);$('a1').style.opacity=seg(p,.55,.6);const c=seg(p,.2,.34);$('sc').style.left=c*100+'%';$('sc').style.opacity=seg(p,.2,.215)*(1-seg(p,.33,.345));$('ov').style.opacity=lit;$('ov').style.transform=`scaleY(${lit})`},
+ p=>{ // one i, then three, then the logo: the logo reveal
+  const pop=back(seg(p,0,.07)),stem=out(seg(p,.1,.18)),sl=out(seg(p,.3,.45)),bend=io(seg(p,.57,.7)),d=(1-sl)*230,hop=g=>Math.sin(seg(p,.86+g*.02,.94+g*.02)*Math.PI)*16;
+  for(const[g,id,hd]of[[-1,'w1','g1'],[1,'w2','g2']]){const o=g*d,x0=128+g*68+o;$(id).setAttribute('d',`M${x0} 210 Q${x0} ${mix(164,128,bend)} ${mix(x0,128,bend)} ${mix(118,128,bend)}`);$(id).style.opacity=cl(sl*2);
+   $(hd).setAttribute('cx',mix(128+g*68,128+g*42,bend)+o);$(hd).setAttribute('cy',mix(72,88,bend)-hop(g+1));$(hd).style.opacity=cl(sl*2)}
+  $('w0').setAttribute('d',`M128 ${mix(150,210,stem)} L128 ${mix(150,128,stem)}`);$('w0').style.opacity=stem>0?1:0;
+  for(const q of['g0','hc']){$(q).setAttribute('cx',128);$(q).setAttribute('cy',78-hop(1))}$('g0').setAttribute('r',Math.max(0,28*pop));$('hc').setAttribute('r',35*cl(bend*3));
+  $('wg').setAttribute('transform',`translate(64 6) translate(128 137) scale(${mix(1.18,1,sl)+.14*io(seg(p,.58,.7))}) translate(-128 -137)`)}];
+function draw(y){
+ pins.forEach((e,i)=>{const[t,h]=top.pin[i];if(y<t-H*1.1||y>t+h+H*1.1)return;const p=cl((y-t)/h);lines(lns[i],p);scene[i](p)});
+ mv.forEach(([e,a,h2,im],i)=>{const q=(y-top.moves-i*1.45*H)/H;if(q<-1.1||q>2)return;const en=out(cl(q+1)),lv=i<2?cl(q-.45):0;h2.style.transform=`translate3d(${(1-en)*W*.35-lv*W*.05}px,0,0)`;im.style.transform=`translate3d(0,${(1-en)*H*.55}px,0) rotate(${(1-en)*9+(tall.matches?0:2)}deg)`;a.style.transform=`scale(${1-lv*.08})`;a.style.opacity=1-lv*.5});
+ mq.forEach((e,i)=>{const w=e.scrollWidth/3,d=((y-top.circ+H)*(.42+i*.07))%w;e.style.transform=`translate3d(${i%2?d-w:-d}px,0,0)`});
+ {const k=seg(y,top.safe-H*.78,top.safe+top.sfh-H*.6)*wd.length;wd.forEach((w,i)=>w.classList.toggle('on',i<k))}
+ {const k=seg(y,top.fnd-H,top.fnd+H*.4);ps.style.transform=`rotateY(${mix(-58,16,k)}deg) rotateX(${mix(26,-4,k)}deg) rotateZ(${mix(-12,-2,k)}deg)`;ps.style.setProperty('--s',mix(120,-20,k))}
+}
+// founders wall: real members who chose to appear, or empty frames until then
+const fr=$('fr'),fill=n=>{while(fr.children.length<n)fr.append(document.createElement('span'))};fill(tall.matches?15:18);
+const rpc=(n)=>fetch(MD.SUPABASE_URL+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:MD.ANON_KEY,'Content-Type':'application/json'},body:'{}'}).then(q=>q.json());
+// the early bird price disappears by itself once those passes are gone
+if(window.MD?.SUPABASE_URL)rpc('founding_public').then(d=>{if(d.price_cents===null||d.price_cents>=9900)$('deal').remove()}).catch(()=>{});
+if(window.MD?.SUPABASE_URL)fetch(MD.SUPABASE_URL+'/rest/v1/rpc/founders_wall_list',{method:'POST',headers:{apikey:MD.ANON_KEY,'Content-Type':'application/json'},body:'{}'}).then(q=>q.json()).then(d=>{if(!d.open||!d.members?.length)return;[...fr.querySelectorAll('span')].forEach(e=>e.remove());d.members.forEach(m=>{const e=document.createElement('span');e.className='on';e.textContent=m.name??m;fr.append(e)});fill(Math.max(18,fr.children.length+3))}).catch(()=>{});
+if(still){size();[.97,.97,1].forEach((p,i)=>{lines(lns[i],p);scene[i](p)});pins.forEach(e=>e.style.height='100vh');mv.forEach(a=>{a[2].style.transform=a[3].style.transform=a[1].style.transform='none'});ps.style.transform='rotate(-3deg)';wd.forEach(w=>w.classList.add('on'))}
+else{let c=scrollY;size();const tick=()=>{const t=scrollY,d=t-c;c+=Math.abs(d)<.4?d:d*.16;if(c!==last){draw(c);last=c}requestAnimationFrame(tick)};tick();const re=()=>{size();last=-1};addEventListener('resize',re);addEventListener('load',re);new ResizeObserver(re).observe($('main'));document.fonts?.ready.then(re)}
+// drag your own free time
+const T=$('tr'),hd=[$('h0'),$('h1')],val=[7,9],fi=$('fi'),R=()=>hd[0].offsetWidth/2,put=()=>{const w=T.clientWidth-2*R(),x=val.map(q=>R()+(q-5)/6*w);hd.forEach((e,i)=>{e.style.left=x[i]+'px';e.setAttribute('aria-valuenow',val[i]);e.setAttribute('aria-valuetext',val[i]+' PM')});fi.style.left=x[0]-R()+'px';fi.style.width=x[1]-x[0]+2*R()+'px';$('sl').textContent=`${val[0]} to ${val[1]} PM`};
+const set=(i,q)=>{q=Math.round(q);val[i]=i?Math.max(val[0]+1,Math.min(11,q)):Math.min(val[1]-1,Math.max(5,q));put()};
+hd.forEach((e,i)=>{e.onpointerdown=a=>e.setPointerCapture(a.pointerId);e.onpointermove=a=>{if(e.hasPointerCapture(a.pointerId)){const b=T.getBoundingClientRect();set(i,5+(a.clientX-b.left-R())/(b.width-2*R())*6)}};e.onkeydown=a=>{const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[a.key];if(d){a.preventDefault();set(i,val[i]+d)}}});put();addEventListener('resize',put);
+}</script><!-- Mingle Dots tracking with consent. Replace G-CNDGGZZ8LM and 1436171911604906.
      Marketing page only. Never add to /app (signed-in web app).
      Nothing loads until the visitor accepts. Decline = no GA, no Meta, no cookies. -->
 <style>
@@ -250,7 +238,4 @@
   });
 })();
 </script>
-<script src="assets/js/site.js" defer></script>
-<script type="module" src="assets/js/story.js"></script>
-</body>
-</html>
+</body></html>

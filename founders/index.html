@@ -1,43 +1,42 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Founding Member Pass · Mingle Dots</title>
-<meta name="description" content="Be one of the first 1,000 founding members of Mingle Dots. Premium for life and a founding badge, for a one-time payment.">
-<meta property="og:title" content="Founding Member Pass · Mingle Dots"><meta name="theme-color" content="#1B0F26">
-<link rel="stylesheet" href="../site.css"><script src="../config.js"></script></head>
-<body><main>
-<div class="scene" aria-hidden="true" id="scene"></div>
-<span class="pill">Founding member</span>
-<h1>Be one of the first 1,000</h1>
-<p>Help more people find their group. Your pass helps us tell more people in your city about Mingle Dots. Nobody organises anything and there is no host: post your free time and a small group of 3 to 5 people nearby forms automatically.</p>
-<div id="seats"><div class="row"><span id="left">Loading seats</span><span id="then"></span></div><div class="bar"><b id="fill" style="width:3%"></b></div><small id="count"></small></div>
-<div class="chips"><span>Premium for life</span><span>Founding badge</span><span>Founders wall</span><span>First in new cities</span></div>
-<form id="f" novalidate>
-  <label for="email">Your Mingle Dots email</label>
-  <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
-  <small>If this email already has a Mingle Dots account, the pass links by itself. If not, you get a code after payment to link it in the app.</small>
-  <label class="check"><input id="agree" type="checkbox" required> <span>I agree to the <a href="terms.html">Founding Member Pass terms</a>. It is a purchase, not a donation. Full refund within 15 days.</span></label>
-  <button id="go" type="submit" disabled>Payment opening soon</button>
-  <p class="fine" id="opening">Founding passes are $49 CAD plus tax for passes 1 to 100, then $99 CAD plus tax. Payment is not open yet, so nothing can be charged here today. Full refund within 15 days once passes are on sale.</p>
-  <div class="err" id="err" role="alert"></div>
-  <p class="fine" id="price">$49 CAD plus tax, one time</p>
-</form>
-<footer><a href="terms.html">Pass terms</a> · <a href="/privacy/">Privacy</a> · <a href="/support/">Support</a> · contact@digitalfosters.com · Digital Fosters, Waterloo, Canada</footer>
-</main>
-<script>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Founding members · Mingle Dots</title><meta name="description" content="Early bird offer: $49 instead of $99 for the first 100 founding members of Mingle Dots. Pay once."><meta name="theme-color" content="#12081A"><link rel="icon" href="../img/favicon.png"><link rel="stylesheet" href="../site.css"><script src="../config.js"></script><style>
+.fp{max-width:1180px;margin:0 auto;padding:clamp(26px,5vw,72px) var(--pad) 90px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.fp h1{font-size:clamp(46px,6.4vw,92px);line-height:.92;letter-spacing:-.05em}.lead{margin:18px 0 28px;color:var(--soft);font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:27em}
+.offer{position:relative;overflow:hidden;color:var(--plum);border-radius:36px;padding:clamp(22px,2.6vw,36px);background:linear-gradient(130deg,#FFE39A,#FFC24D 48%,#F5A623)}
+.offer::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-160%) rotate(14deg);animation:sh 1.6s .7s var(--ease) both}@keyframes sh{to{transform:translateX(420%) rotate(14deg)}}
+.eb{display:inline-block;background:var(--plum);color:var(--gold);font-weight:800;font-size:16.5px;line-height:1.2;padding:10px 17px;border-radius:20px}
+.pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;margin:20px 0 6px;font-weight:800;letter-spacing:-.06em;line-height:.9}.pr s{font-size:clamp(38px,3.8vw,56px);letter-spacing:-.03em;text-decoration-thickness:4px;text-decoration-color:#B3164A;color:rgba(44,21,53,.8)}.pr b{font-size:clamp(88px,8.6vw,132px)}.pr i{font-style:normal;font-size:21px;letter-spacing:0;font-weight:700}
+.offer p{font-weight:700;font-size:18px;line-height:1.4;margin-top:10px}.bar{height:12px;border-radius:6px;background:rgba(44,21,53,.18);margin-top:16px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:var(--plum);border-radius:6px;transform-origin:0 50%}
+.fp h2{font-size:clamp(30px,3.2vw,46px);margin:clamp(40px,5vw,64px) 0 8px}.fp .get li,.fp ol li{padding:17px 0;border-top:1.5px solid rgba(255,246,230,.18);font-weight:800;font-size:clamp(21px,1.9vw,27px);line-height:1.2;letter-spacing:-.02em}.get span,.fp ol span{display:block;margin-top:4px;font-size:17px;font-weight:500;line-height:1.45;letter-spacing:0;color:var(--soft)}.get .star{color:var(--gold)}.fp ol{padding:0;list-style:none}
+.fp .pay{margin:0;position:sticky;top:92px;border-radius:36px}.pay h2{margin:0 0 14px;color:var(--plum);font-size:clamp(28px,2.6vw,38px)}.sum{margin:0 0 22px;font-size:17px}.sum div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;color:var(--ink2)}.sum dd{font-weight:700;white-space:nowrap}[hidden]{display:none!important}.sum .t{border-top:2px solid rgba(44,21,53,.14);margin-top:6px;padding-top:14px;color:var(--plum);font-weight:800;font-size:22px}.sum .t dd{font-weight:800}
+.pay .btn{min-height:66px;font-size:20px;border-radius:33px}.pay .fine{display:block;text-align:center;margin-top:6px;font-size:15px}.pay .note{background:#FFE9B8;color:#5A3B00!important;margin:0 0 18px}.pay a{color:var(--plum)}.more{min-width:0}.sold{display:none}.is-sold .offer,.is-sold .pay form{display:none}.is-sold .sold{display:block}
+@media(max-width:900px){.fp{display:block;padding-top:22px}.fp .pay{position:static;margin-top:18px}.fp .lead{margin:14px 0 20px}}
+</style></head><body><header class="top"><a class="brand" href="../index.html"><img src="../img/logo-mark.png" alt="" width="40" height="40">Mingle Dots</a><a class="in" href="../index.html">Back to the site</a></header><main class="fp" id="pg"><div><h1 id="hh">You’re right on time</h1><p class="lead">You help the next person who feels alone find their table.<span id="half"> As a thank you, the earliest members pay less than half.</span></p>
+<div class="offer"><span class="eb" id="eb">Early bird offer for the first 100</span><div class="pr"><s id="was" aria-label="Later price 99 dollars">$99</s><b id="now">$49</b><i>CAD</i></div><p id="then">One payment, no monthly bill. The price goes to $99 when the first 100 passes are gone.</p><div id="seats" hidden><div class="bar"><i id="fill"></i></div><p id="left"></p></div></div>
+</div>
+<div class="pay"><h2>Your founding pass</h2><p class="sold">All 1,000 founding passes are taken. Thank you to everyone who went first.</p><form id="f" novalidate>
+<dl class="sum"><div><dt>Founding Member Pass</dt><dd>$99</dd></div><div id="disc"><dt>Early bird</dt><dd>-$50</dd></div><div class="t"><dt>You pay once</dt><dd id="tot">$49 CAD</dd></div></dl>
+<p class="note" id="testnote" hidden>Payment is not open yet, so nothing can be charged here today. Founding passes are $49 CAD plus tax for the first 100, then $99 CAD plus tax, with a full refund within 15 days once passes are on sale.</p>
+<label for="email">The email you use for Mingle Dots</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="noacc"><small id="noacc">No account yet? You’ll get a code to add in the app.</small>
+<label class="ck"><input id="agree" type="checkbox" required><span>I agree to the <a href="terms.html">founding pass terms</a>. This is a purchase, not a donation or an investment.</span></label>
+<button class="btn dark" id="go" type="submit" disabled>Payment opening soon</button><p class="err" id="err" role="alert"></p><small class="fine">Plus tax. Full refund within 15 days.</small></form></div>
+<section class="more"><h2>What’s yours, for good</h2><ul class="get"><li>All of Premium<span>Unlimited meetups, message anyone new, and see who viewed your profile.</span></li><li class="star">Every Premium update we ever make<span>Already yours. You’ll never pay for it.</span></li><li>The Founding member badge<span>On your profile, for everyone you meet.</span></li><li>Your name on the founders wall<span>Only if you’d like it there.</span></li><li>First into every new city<span>You’re in before anyone.</span></li></ul></section>
+<section class="more"><h2>What happens next</h2><ol><li>You pay on Stripe’s secure page<span>We never see your card number.</span></li><li>Your pass joins your account<span>It links by your email. You also get a code, just in case.</span></li><li>Open the app<span>Premium and your badge are there.</span></li></ol></section></main><footer class="end"><div class="fl"><a href="../index.html">Home</a><a href="../founders/terms.html">Founding pass terms</a><a href="../paid-terms.html">Paid features terms</a><a href="https://mingledots.com/privacy">Privacy Policy</a><a href="https://mingledots.com/terms">Terms of Service</a><a href="https://mingledots.com/support">Help and support</a></div><small>Digital Fosters, Waterloo, Canada. contact@digitalfosters.com</small></footer><script>
 const MD = window.MD;
-const sc = document.getElementById('scene'); const cols=['#3B2350','#4A2A3E','#3D3A2A','#23404A','#2E4A35'];
-for (let i=0;i<34;i++){const t=document.createElement('i');t.style.left=(i%9)*62-10+'px';t.style.top=Math.floor(i/9)*58+10+'px';t.style.background=cols[i%5];sc.appendChild(t)}
+document.getElementById('testnote').hidden = !!MD.CHECKOUT_ENABLED;
+if(MD.CHECKOUT_ENABLED){const g=document.getElementById('go');g.disabled=false;g.textContent='Continue to payment'}
 fetch(MD.SUPABASE_URL+'/rest/v1/rpc/founding_public',{method:'POST',headers:{apikey:MD.ANON_KEY,'Content-Type':'application/json'},body:'{}'})
  .then(r=>r.json()).then(d=>{
-  if(d.price_cents==null){document.getElementById('left').textContent='All 1,000 passes are taken';document.getElementById('f').hidden=true;return}
-  if(MD.CHECKOUT_ENABLED){const b=document.getElementById('go');b.disabled=false;b.textContent='Continue to payment';document.getElementById('opening').hidden=true}
-  const early=d.price_cents===4900;
-  document.getElementById('left').textContent= early? `${d.seats_left_at_49} of 100 left at $49 CAD plus tax` : `${d.seats_left} of 1,000 left`;
-  document.getElementById('then').textContent= early? 'then $99 CAD plus tax':'';
-  document.getElementById('fill').style.width=Math.max(3,Math.round((early?(100-d.seats_left_at_49)/100:(1000-d.seats_left)/1000)*100))+'%';
-  document.getElementById('price').textContent=`$${d.price_cents/100} CAD plus tax, one time`;
-  if(d.show_count) document.getElementById('count').textContent=`${d.sold} founding members so far.`;
- }).catch(()=>{document.getElementById('left').textContent='Passes 1 to 100 are $49 CAD plus tax, then $99 CAD plus tax.'});
+  const $=q=>document.getElementById(q);
+  if(d.price_cents===null){document.getElementById('pg').classList.add('is-sold');$('hh').textContent='Thank you';$('half').hidden=true;return}
+  if(!d.price_cents)return;
+  const early=d.price_cents<9900,p='$'+d.price_cents/100;
+  $('now').textContent=p;$('tot').textContent=p+' CAD';
+  if(!early){$('half').hidden=true;$('eb').textContent='Founding price';$('was').hidden=true;$('disc').hidden=true;$('then').textContent='One payment, no monthly bill.'}
+  // real numbers only, and only once 25 people have joined
+  if(d.show_count){const n=early?d.seats_left_at_49:d.seats_left,of=early?100:1000;$('seats').hidden=false;$('fill').style.transform=`scaleX(${n/of})`;$('left').textContent=`${n} of ${of.toLocaleString('en-CA')} left${early?' at $49':''}. ${d.sold} founding members so far.`}
+ }).catch(()=>{});
 document.getElementById('f').addEventListener('submit',async e=>{
   e.preventDefault(); if(!MD.CHECKOUT_ENABLED){document.getElementById('err').textContent='Payment is not open yet. Nothing has been charged.';return} const err=document.getElementById('err'); err.textContent='';
   const email=document.getElementById('email').value.trim();
@@ -50,6 +49,6 @@ document.getElementById('f').addEventListener('submit',async e=>{
     if(d.url){location.href=d.url;return}
     err.textContent= d.error==='sold_out'?'All passes are taken.': d.error==='not_configured'||d.error==='live_key_blocked'?'Payments are not switched on yet.':'Payment could not start. Try again in a minute.';
   }catch{err.textContent='Payment could not start. Check your connection.'}
-  b.disabled=false; b.textContent='Continue to payment';
+  b.disabled=false; b.textContent='Payment opening soon';
 });
 </script></body></html>
