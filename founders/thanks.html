@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Thank you · Founding Member Pass</title><link rel="stylesheet" href="../site.css"><script src="../config.js"></script></head>
+<body><main>
+<span class="pill">Founding member</span>
+<h1 id="h">Confirming your payment</h1>
+<p id="p">This takes a few seconds.</p>
+<div class="card" id="box" hidden>
+  <p>Your pass code</p><div class="code" id="code"></div>
+  <p>Open Mingle Dots, go to Profile, then Premium and Founding Pass, and tap <b>Enter your code</b>. Save this code or take a screenshot: it is only shown here. Your payment receipt comes from Stripe by email.</p>
+</div>
+<p class="fine">Full refund within 15 days of purchase: write to contact@digitalfosters.com. <a href="terms.html">Pass terms</a> · <a href="/support/">Support</a></p>
+</main>
+<script>
+const MD=window.MD; const sid=new URLSearchParams(location.search).get('session_id')||''; let n=0;
+async function poll(){
+  try{const r=await fetch(MD.SUPABASE_URL+'/functions/v1/founders-checkout?session_id='+encodeURIComponent(sid),{headers:{apikey:MD.ANON_KEY,Authorization:'Bearer '+MD.ANON_KEY}});const d=await r.json();
+    if(d.status==='paid'){document.getElementById('h').textContent='You\u2019re a founding member';document.getElementById('p').textContent=d.linked?'Your pass is already linked to your account.':'Thank you for helping more people find their group.';document.getElementById('code').textContent=d.code;document.getElementById('box').hidden=!!d.linked;return}
+  }catch{}
+  if(++n<20) setTimeout(poll,2000); else {document.getElementById('h').textContent='Payment received';document.getElementById('p').textContent='Reload this page in a minute to see your code. If it still doesn\u2019t show, write to contact@digitalfosters.com with your receipt.'}
+}
+poll();
+</script></body></html>

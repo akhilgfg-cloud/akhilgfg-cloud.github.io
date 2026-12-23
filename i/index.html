@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>You're invited · Mingle Dots</title><link rel="stylesheet" href="../site.css"><script src="../config.js"></script></head>
+<body><main>
+<h1>You're invited to Mingle Dots</h1>
+<p>Small groups of 3 to 5 people nearby, free at the same time. Nobody organises anything, there is no host: the group forms automatically.</p>
+<div class="card"><p>Your invite code</p><div class="code" id="code"></div><p class="fine">On Android it is filled in for you when you install from the button below. The iPhone app is coming soon. When it arrives, paste it on the "You're in" screen after you sign up (within 7 days of joining).</p></div>
+<p><span aria-disabled="true">iPhone coming soon</span> · <a id="and" href="#">Get it on Google Play</a></p>
+</main>
+<script>
+const c=(location.pathname.split('/i/')[1]||'').replace(/[^a-z0-9]/gi,'').slice(0,7).toLowerCase();
+document.getElementById('code').textContent=c||'—';
+document.getElementById('and').href=window.MD.PLAY_STORE+(c.length===7?'&referrer='+encodeURIComponent('invite='+c):'');
+</script></body></html>

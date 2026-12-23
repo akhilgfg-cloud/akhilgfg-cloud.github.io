@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Founding Member Pass · Mingle Dots</title>
+<meta name="description" content="Be one of the first 1,000 founding members of Mingle Dots. Premium for life and a founding badge, for a one-time payment.">
+<meta property="og:title" content="Founding Member Pass · Mingle Dots"><meta name="theme-color" content="#1B0F26">
+<link rel="stylesheet" href="../site.css"><script src="../config.js"></script></head>
+<body><main>
+<div class="scene" aria-hidden="true" id="scene"></div>
+<span class="pill">Founding member</span>
+<h1>Be one of the first 1,000</h1>
+<p>Help more people find their group. Your pass helps us tell more people in your city about Mingle Dots. Nobody organises anything and there is no host: post your free time and a small group of 3 to 5 people nearby forms automatically.</p>
+<div id="seats"><div class="row"><span id="left">Loading seats</span><span id="then"></span></div><div class="bar"><b id="fill" style="width:3%"></b></div><small id="count"></small></div>
+<div class="chips"><span>Premium for life</span><span>Founding badge</span><span>Founders wall</span><span>First in new cities</span></div>
+<form id="f" novalidate>
+  <label for="email">Your Mingle Dots email</label>
+  <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+  <small>If this email already has a Mingle Dots account, the pass links by itself. If not, you get a code after payment to link it in the app.</small>
+  <label class="check"><input id="agree" type="checkbox" required> <span>I agree to the <a href="terms.html">Founding Member Pass terms</a>. It is a purchase, not a donation. Full refund within 15 days.</span></label>
+  <button id="go" type="submit" disabled>Payment opening soon</button>
+  <p class="fine" id="opening">Founding passes are $49 CAD plus tax for passes 1 to 100, then $99 CAD plus tax. Payment is not open yet, so nothing can be charged here today. Full refund within 15 days once passes are on sale.</p>
+  <div class="err" id="err" role="alert"></div>
+  <p class="fine" id="price">$49 CAD plus tax, one time</p>
+</form>
+<footer><a href="terms.html">Pass terms</a> · <a href="/privacy/">Privacy</a> · <a href="/support/">Support</a> · contact@digitalfosters.com · Digital Fosters, Waterloo, Canada</footer>
+</main>
+<script>
+const MD = window.MD;
+const sc = document.getElementById('scene'); const cols=['#3B2350','#4A2A3E','#3D3A2A','#23404A','#2E4A35'];
+for (let i=0;i<34;i++){const t=document.createElement('i');t.style.left=(i%9)*62-10+'px';t.style.top=Math.floor(i/9)*58+10+'px';t.style.background=cols[i%5];sc.appendChild(t)}
+fetch(MD.SUPABASE_URL+'/rest/v1/rpc/founding_public',{method:'POST',headers:{apikey:MD.ANON_KEY,'Content-Type':'application/json'},body:'{}'})
+ .then(r=>r.json()).then(d=>{
+  if(d.price_cents==null){document.getElementById('left').textContent='All 1,000 passes are taken';document.getElementById('f').hidden=true;return}
+  if(MD.CHECKOUT_ENABLED){const b=document.getElementById('go');b.disabled=false;b.textContent='Continue to payment';document.getElementById('opening').hidden=true}
+  const early=d.price_cents===4900;
+  document.getElementById('left').textContent= early? `${d.seats_left_at_49} of 100 left at $49 CAD plus tax` : `${d.seats_left} of 1,000 left`;
+  document.getElementById('then').textContent= early? 'then $99 CAD plus tax':'';
+  document.getElementById('fill').style.width=Math.max(3,Math.round((early?(100-d.seats_left_at_49)/100:(1000-d.seats_left)/1000)*100))+'%';
+  document.getElementById('price').textContent=`$${d.price_cents/100} CAD plus tax, one time`;
+  if(d.show_count) document.getElementById('count').textContent=`${d.sold} founding members so far.`;
+ }).catch(()=>{document.getElementById('left').textContent='Passes 1 to 100 are $49 CAD plus tax, then $99 CAD plus tax.'});
+document.getElementById('f').addEventListener('submit',async e=>{
+  e.preventDefault(); if(!MD.CHECKOUT_ENABLED){document.getElementById('err').textContent='Payment is not open yet. Nothing has been charged.';return} const err=document.getElementById('err'); err.textContent='';
+  const email=document.getElementById('email').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)){err.textContent='Enter the email you use for Mingle Dots.';return}
+  if(!document.getElementById('agree').checked){err.textContent='Tick the box to agree to the pass terms.';return}
+  const b=document.getElementById('go'); b.disabled=true; b.textContent='Opening payment';
+  try{
+    const r=await fetch(MD.SUPABASE_URL+'/functions/v1/founders-checkout',{method:'POST',headers:{'Content-Type':'application/json',apikey:MD.ANON_KEY,Authorization:'Bearer '+MD.ANON_KEY},body:JSON.stringify({email})});
+    const d=await r.json();
+    if(d.url){location.href=d.url;return}
+    err.textContent= d.error==='sold_out'?'All passes are taken.': d.error==='not_configured'||d.error==='live_key_blocked'?'Payments are not switched on yet.':'Payment could not start. Try again in a minute.';
+  }catch{err.textContent='Payment could not start. Check your connection.'}
+  b.disabled=false; b.textContent='Continue to payment';
+});
+</script></body></html>
