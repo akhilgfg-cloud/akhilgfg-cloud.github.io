@@ -1,7 +1,7 @@
 // The gold dot. It drops into a section once, touches things, and they come alive. Words are always readable without it.
 (()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=(q,r=document)=>r.querySelector(q),A=(q,r=document)=>[...r.querySelectorAll(q)],wait=(b,ms)=>new Promise(r=>{if(b.off)return r();const t=setTimeout(r,ms);b.stops.push(()=>{clearTimeout(t);r()})});
 const card=$('.fcard')&&window.foundingCard?.($('.fcard'),{auto:still});
-if(card){const f=$('.eng'),i=$('input',f);let t;i.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{const n=i.value.trim().slice(0,22);card.name(n);try{sessionStorage.removeItem('md_name')}catch{}},220)};f.onsubmit=e=>{e.preventDefault();i.blur()};$('.turn').onclick=()=>card.flip();try{sessionStorage.removeItem('md_name')}catch{}}
+try{sessionStorage.removeItem('md_name')}catch{}
 if(still)return;
 const OUT='cubic-bezier(.2,1.5,.4,1)',an=(e,k,o)=>e?.animate(k,{duration:600,easing:'ease-out',...o});
 const squash=(e,o={})=>an(e,[{scale:'1 1'},{scale:'1.16 .72',offset:.18},{scale:'.93 1.12',offset:.48},{scale:'1.03 .97',offset:.74},{scale:'1 1'}],{duration:620,...o}),jump=(e,h=26,d=0)=>an(e,[{translate:'0 0',scale:'1.1 .86'},{translate:`0 ${-h}px`,scale:'.94 1.08',offset:.42},{translate:'0 0',scale:'1.08 .9',offset:.82},{translate:'0 0',scale:'1 1'}],{duration:620,delay:d});
@@ -12,11 +12,11 @@ class Dot{constructor(s){this.s=s;this.off=false;this.stops=[];this.e=document.c
  set(x,y,st=1){this.p=[x,y];this.e.style.transform=`translate3d(${x}px,${y}px,0)`;this.e.firstChild.style.transform=st===1?'':`scale(${1/Math.sqrt(st)},${st})`}
  // a hop that obeys gravity: up in an arc, faster on the way down, stretched by its speed
  hop(x,y,h=90,d){if(this.off)return Promise.resolve();const[a,b]=this.p;d=d||Math.min(720,330+Math.hypot(x-a,y-b)*.42);return new Promise(r=>{let raf;const t0=performance.now(),up=Math.min(b,y)-h,f=t=>{if(this.off)return r();const k=Math.min(1,(t-t0)/d),u=Math.sqrt(Math.max(0,b-up)),w=Math.sqrt(Math.max(0,y-up)),q=u/(u+w||1),Y=k<q?up+(b-up)*((q-k)/q)**2:up+(y-up)*((k-q)/(1-q||1))**2;this.set(a+(x-a)*(k*k*(3-2*k)),Y,1+Math.min(.3,Math.abs(k-q)*.42));if(k<1)raf=requestAnimationFrame(f);else{this.set(x,y);impact(this.s,x,y);an(this.e.firstChild,[{scale:'1.35 .62'},{scale:'.92 1.1'},{scale:'1 1'}],{duration:260});r()}};raf=requestAnimationFrame(f);this.stops.push(()=>{cancelAnimationFrame(raf);r()})})}
- drop(x,y){this.set(x-40,Math.min(y-420,-40));return this.hop(x,y,0,620)}
+ drop(x,y,d=420){this.set(x-(d<420?12:40),d<420?y-d:Math.min(y-d,-40));return this.hop(x,y,0,620)}
  gone(){an(this.e.firstChild,[{scale:'1'},{scale:'1.5',offset:.3},{scale:'0'}],{duration:220,fill:'forwards'}).onfinish=()=>this.e.remove()}}
 // one scene per section: ready() sets the stage, play() is the show, end() is how it always finishes
-const scene=(s,trig,{ready,play,end,threshold=.3,rootMargin})=>{if(!s||!trig)return;let state=0,b,tm;ready?.();const fin=()=>{if(state===2)return;state=2;b?.e.remove();end?.()};
- new IntersectionObserver(q=>{const on=q[q.length-1].isIntersecting;clearTimeout(tm);if(on&&!state)tm=setTimeout(async()=>{state=1;b=new Dot(s);try{await play(b)}catch(e){console.warn(e)}if(!b.off){state=2;end?.()}},140)},{threshold,rootMargin}).observe(trig);
+const scene=(s,trig,{ready,play,end,threshold=.3,rootMargin,delay=140})=>{if(!s||!trig)return;let state=0,b,tm;ready?.();const fin=()=>{if(state===2)return;state=2;b?.e.remove();end?.()};
+ new IntersectionObserver(q=>{const on=q[q.length-1].isIntersecting;clearTimeout(tm);if(on&&!state)tm=setTimeout(async()=>{state=1;b=new Dot(s);try{await play(b)}catch(e){console.warn(e)}if(!b.off){state=2;end?.()}},delay)},{threshold,rootMargin}).observe(trig);
  new IntersectionObserver(q=>{if(!q[q.length-1].isIntersecting&&state===1){b.off=true;b.stops.forEach(f=>f());fin()}}).observe(s)};
 // how it works: it lands on each number, and the phone lying flat in front of it is knocked upright
 {const s=$('#how'),P=A('.ph'),up=p=>{if(!p.classList.contains('flat'))return;p.classList.remove('flat');setTimeout(()=>p.classList.add('live'),1000)},hit=p=>{an(p,[{scale:'1 1'},{scale:'1.12 .74',offset:.2},{scale:'.95 1.08',offset:.5},{scale:'1 1'}],{duration:640,pseudoElement:'::before'});up(p)},top=p=>{const[x,y]=at(s,p,0,0);return[x+Math.min(80,p.offsetWidth*.24),y+(innerWidth>900?36:24)]};
@@ -24,20 +24,20 @@ const scene=(s,trig,{ready,play,end,threshold=.3,rootMargin})=>{if(!s||!trig)ret
  if(wide())scene(s,P[1],show(P));else P.forEach(p=>scene(s,p,show([p])));
  P.forEach(p=>{const l=p.closest('li');l.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=p.getBoundingClientRect();p.style.setProperty('--py',((e.clientX-r.left)/r.width-.5)*34+'deg');p.style.setProperty('--px',(.5-(e.clientY-r.top)/r.height)*22+'deg')};l.onpointerleave=()=>{p.style.setProperty('--py','0deg');p.style.setProperty('--px','0deg')}})}
 // try it: the ball hits you, pulls your hours open in one smooth motion, then lands on the overlap
-{const s=$('#try'),T=window.tryTool,tool=$('#tool');if(T)scene(s,$('.gr'),{threshold:.55,rootMargin:'0px 0px -6% 0px',ready:()=>{if(!T.used())T.set(5,6)},end:()=>{tool.classList.remove('auto');if(!T.used())T.set(6.5,8.5)},play:async b=>{
+{const s=$('#try'),T=window.tryTool,tool=$('#tool'),mob=innerWidth<=900;if(T)scene(s,$('.gr'),{threshold:mob?.72:.55,rootMargin:mob?'-64px 0px -8% 0px':'0px 0px -6% 0px',delay:mob?340:140,ready:()=>{if(!T.used())T.set(5,6)},end:()=>{tool.classList.remove('auto');if(!T.used())T.set(6.5,8.5)},play:async b=>{
  if(T.used()){b.gone();return}
  const me=$('.me'),h=$('#h1'),tr=$('#tr'),ov=$('#ov'),lab=$('#ovlab');
- await b.drop(...at(s,me,.5,0));if(b.off)return;squash(me);await wait(b,300);
- const go=()=>at(s,h,.5,.08);await b.hop(...go(),72,560);if(b.off||T.used())return;
+ await b.drop(...at(s,me,.5,0),mob?190:420);if(b.off)return;squash(me);await wait(b,300);
+ const go=()=>{const p=at(s,h,.5,.08);p[1]+=8;return p};await b.hop(...go(),mob?52:72,560);if(b.off||T.used())return;
  squash(h,{duration:420});
  const sr=s.getBoundingClientRect(),trr=tr.getBoundingClientRect(),baseX=trr.left-sr.left,baseY=go()[1];
  tool.classList.add('auto');
  await new Promise(r=>{const t0=performance.now(),dur=1650,f=t=>{if(b.off||T.used())return r();const k=Math.min(1,(t-t0)/dur),e=k<.5?4*k*k*k:1-((-2*k+2)**3)/2;
-   T.set(5+1.5*e,6+2.5*e);b.set(baseX+trr.width*(2.5*e)/6,baseY-Math.sin(k*Math.PI)*12,1+Math.sin(k*Math.PI)*.08);
+   T.set(5+1.5*e,6+2.5*e);b.set(baseX+trr.width*(1+2.5*e)/6,baseY-Math.sin(k*Math.PI)*12,1+Math.sin(k*Math.PI)*.08);
    if(k<1)requestAnimationFrame(f);else r()};requestAnimationFrame(f)});
  tool.classList.remove('auto');if(b.off||T.used())return;T.set(6.5,8.5);
  await wait(b,220);
- await b.hop(...at(s,ov,.5,0),84,620);if(b.off)return;
+ await b.hop(...at(s,lab,.5,0),mob?56:84,620);if(b.off)return;
  an(ov,[{transform:'scale(1)',opacity:1},{transform:'scale(1.035,1.012)',opacity:1,offset:.4},{transform:'scale(1)',opacity:1}],{duration:560,easing:'cubic-bezier(.22,1,.36,1)'});
  an(lab,[{transform:'translateX(-50%) scale(.7)'},{transform:'translateX(-50%) scale(1.14)',offset:.45},{transform:'translateX(-50%) scale(1)'}],{duration:560,easing:'cubic-bezier(.22,1.4,.36,1)'});
  A('.rw:not(.no) img').forEach((e,i)=>jump(e,24,i*90));squash($('#res b'));burst(s,b.p,10);
