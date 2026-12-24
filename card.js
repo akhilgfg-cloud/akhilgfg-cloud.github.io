@@ -22,11 +22,11 @@ vec3 shade(vec3 p,vec3 rd){vec2 e=vec2(.0026,0.);vec3 n=normalize(vec3(map(p+e.x
   float g=t.r,m=t.g*(1.-g),k=h1(floor(uv.y*1000.))-.5,k2=h1(floor(uv.y*430.)+7.)-.5;
   vec3 nn=normalize(vec3((-l)*s*.55,u*.55+(k*.05+k2*.04)*(1.-g),s));
   vec2 c=q-vec2(.345,.02);float a=atan(c.y,c.x);vec3 tn=normalize(vec3(-sin(a)*s,cos(a),0.));nn=normalize(nn+m*tn*.10*(h1(floor(length(c)*420.))-.5));
-  n=normalize(mix(n,nn,f));G=g;vec3 dark=vec3(.056,.03,.066)*(1.+k*.5);F=mix(gold,mix(dark,gold,g),f);b=mix(.05,.20,(1.-g)*f);
+  n=normalize(mix(n,nn,f));G=g;vec3 yellow=mix(vec3(1.,.80,.20),vec3(1.,.60,.04),clamp(uv.x*.55+uv.y*.45,0.,1.))*(1.+k*.06);vec3 ink=vec3(.09,.03,.12);F=mix(gold,mix(yellow,ink,g),f);F=mix(F,vec3(.62,.30,.01),m*f*.5);b=mix(.05,.16,(1.-g)*f);
   // fine engraving round the big mark: light runs round it like a watch dial
   vec3 v=transpose(M)*-rd,Lh=normalize(v+transpose(M)*normalize(vec3(-.45,.7,.6)));float dl=dot(normalize(Lh.xy*vec2(s,1.)+1e-4),vec2(cos(a),sin(a)));br=m*f*(pow(abs(dl),18.)*.55+.075);G=mix(1.,G,f);}
  vec3 N=M*n,r=reflect(rd,N);vec3 c=(env(r,b)*2.+env(normalize(r+vec3(0.,.10,0.)*b*4.),b)+env(normalize(r-vec3(0.,.10,0.)*b*4.),b))*.25;
- float lm=dot(c,vec3(.3,.55,.15));c=mix(c,vec3(lm*1.15+.42),G*.86);float fr=pow(1.-max(dot(-rd,N),0.),5.);c=c*(F+(1.-F)*fr*.6)+gold*br;return c;}
+ float lm=dot(c,vec3(.3,.55,.15));c=mix(c,vec3(lm*1.15+.42),G*.34);c=mix(c,F*(.82+.42*lm)+gold*br,f*.70);float fr=pow(1.-max(dot(-rd,N),0.),5.);c=c*(F+(1.-F)*fr*.6)+gold*br;return c;}
 void main(){vec2 q=(2.*gl_FragCoord.xy-R)/R.y;float f=5.4;vec3 rd=normalize(vec3(q,-f)),ro=vec3(0.,0.,4.2);mat3 I=transpose(M);vec3 a=I*ro,d=I*rd;float px=2./(R.y*f);
  float bb=dot(a,d),cc=dot(a,a)-1.;float ds=bb*bb-cc;if(ds<0.){o=vec4(0.);return;}
  float t=-bb-sqrt(ds),te=-bb+sqrt(ds),mn=9.,mt=t;bool hit=false;for(int i=0;i<72;i++){float s=map(a+d*t);if(s/t<mn){mn=s/t;mt=t;}if(s<.0004){hit=true;break;}t+=s;if(t>te)break;}
@@ -53,7 +53,7 @@ window.foundingCard=(box,{auto}={})=>{const cv=box.querySelector('canvas'),gl=cv
   // world = Rx * Ry * Rz, column major
   const a=[cy*cz,cx*sz+sx*sy*cz,sx*sz-cx*sy*cz,-cy*sz,cx*cz-sx*sy*sz,sx*cz+cx*sy*sz,sy,-sx*cy,cx*cy];gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(u.R,cv.width,cv.height);gl.uniform1f(u.K,st.K);gl.uniform1f(u.W,st.W);gl.uniform1f(u.T,T/1000);gl.uniformMatrix3fv(u.M,false,a);gl.drawArrays(gl.TRIANGLES,0,3);
   box.style.setProperty('--w',(st.K<.05?.3:.25+.75*Math.abs(cy)).toFixed(3))};
- const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.offsetWidth*d),h=Math.round(cv.offsetHeight*d);if(w&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h;dirty=1}};
+ const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5),w=Math.round(cv.offsetWidth*d),h=Math.round(cv.offsetHeight*d);if(w&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h;dirty=1}};
  const loop=t=>{raf=0;const dt=Math.min(.04,(t-last)/1000||.016);last=t;if(st.K>0&&!st.drag){const idle=still?0:1,gy=st.turn*Math.PI-.34*(st.mx?0:1)+idle*.2*Math.sin(t/1500)*(st.mx?0:1)+st.mx*.7,gx=.13+idle*.05*Math.sin(t/1900)+st.my*.4;
    if(still){st.ry=gy;st.rx=gx}else{st.vy+=((gy-st.ry)*26-st.vy*5.2)*dt;st.vx+=((gx-st.rx)*26-st.vx*7)*dt;st.ry+=st.vy*dt;st.rx+=st.vx*dt}}
   if(st.t0){const k=(t-st.t0)/1000;st.K=Math.min(1,k/.75);st.K=1-(1-st.K)**3;st.W=k>1.05&&k<2.35?-1.6+(k-1.05)/1.3*3.2:9;if(k>2.35)st.t0=0}
