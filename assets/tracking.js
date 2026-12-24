@@ -2,6 +2,8 @@
    Nothing loads until the visitor accepts. Decline = no GA, no Meta, no cookies. */
 (function(){
   var GA_ID='G-CNDGGZZ8LM', PIXEL_ID='1436171911604906', KEY='md-tracking-consent';
+  // Cookie settings control in footer: clears consent and reloads so banner reappears
+  try{var foot=document.querySelector('footer'); if(foot){var cs=document.createElement('button');cs.type='button';cs.textContent='Cookie settings';cs.style.cssText='background:none;border:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:9px 0';cs.addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){} location.reload()}); foot.appendChild(cs);}}catch(e){}
   var choice=null;
   try{choice=localStorage.getItem(KEY)}catch(e){}
   function track(gaEvent,metaEvent,custom){
