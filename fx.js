@@ -24,7 +24,7 @@ const scene=(s,trig,{ready,play,end,threshold=.3,rootMargin,delay=140})=>{if(!s|
  if(wide())scene(s,P[1],show(P));else P.forEach(p=>scene(s,p,show([p])));
  P.forEach(p=>{const l=p.closest('li');l.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=p.getBoundingClientRect();p.style.setProperty('--py',((e.clientX-r.left)/r.width-.5)*34+'deg');p.style.setProperty('--px',(.5-(e.clientY-r.top)/r.height)*22+'deg')};l.onpointerleave=()=>{p.style.setProperty('--py','0deg');p.style.setProperty('--px','0deg')}})}
 // try it: the ball hits you, pulls your hours open in one smooth motion, then lands on the overlap
-{const s=$('#try'),T=window.tryTool,tool=$('#tool'),mob=innerWidth<=900;if(T)scene(s,$('.gr'),{threshold:mob?.72:.55,rootMargin:mob?'-64px 0px -8% 0px':'0px 0px -6% 0px',delay:mob?340:140,ready:()=>{if(!T.used())T.set(5,6)},end:()=>{tool.classList.remove('auto');if(!T.used())T.set(6.5,8.5)},play:async b=>{
+{const s=$('#try'),T=window.tryTool,tool=$('#tool'),mob=innerWidth<=900;if(T)scene(s,$('.gr'),{threshold:.3,delay:140,ready:()=>{if(!T.used())T.set(5,6)},end:()=>{tool.classList.remove('auto');if(!T.used())T.set(6.5,8.5)},play:async b=>{
  if(T.used()){b.gone();return}
  const me=$('.me'),h=$('#h1'),tr=$('#tr'),ov=$('#ov'),lab=$('#ovlab');
  await b.drop(...at(s,me,.5,0),mob?190:420);if(b.off)return;squash(me);await wait(b,300);
