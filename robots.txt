@@ -1,4 +1,154 @@
+# Public pages are open to search engines and AI assistants.
+# Private app, invite, and preview routes stay closed to all crawlers.
+
 User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: Googlebot
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: Applebot
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: GPTBot
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: Claude-User
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: CCBot
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: YouBot
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+User-agent: Amazonbot
 Allow: /
 Disallow: /app/
 Disallow: /i/

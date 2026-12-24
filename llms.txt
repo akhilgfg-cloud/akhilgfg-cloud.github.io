@@ -1,0 +1,46 @@
+# Mingle Dots
+
+> Mingle Dots is a friends app for adults 18 and over. Nobody organises anything and there is no host: you post when you are free, and a small group of 3 to 5 people nearby who are free at the same time, up for the same thing, and matched by preference and vibe forms automatically. The group then votes on a place, chats, and meets in person. It is for making friends, not dates.
+
+## How it works
+
+1. Post your free time and what you feel like doing (for example coffee, a walk, or coworking), plus preferences such as distance, age range, group size, and vibe.
+2. Your posting waits. When enough compatible people nearby post overlapping free time, the group starts forming, then goes live at 3 people (up to 5).
+3. Members lock their spot, vote on a nearby public place, and chat in the group chat before meeting.
+4. At the meetup, members can check in with a one-time location check (within 200 metres; exact location is not stored or shared) or with a code from the group.
+5. Anyone can leave a group at any time. Blocking and reporting are built in, meetings are in public places, and exact home location is never shared.
+
+Circles are optional interest or life-stage groups (for example New in Town, Remote Workers, Parents, Book Lovers) that a posting can be limited to.
+
+## Platforms
+
+- Android: available on Google Play — https://play.google.com/store/apps/details?id=com.digitalfosters.mingledots
+- iPhone: coming soon to the App Store.
+- Web: the same account works in a browser via https://mingledots.com/ (sign in from the homepage).
+
+## Pricing and free rules
+
+- Posting free time is unlimited and free.
+- New members get 10 free meetups in their first 30 days; if they have no meetups in that time, they get another 30 days.
+- After that, where the monthly limit is on in a city, members get 2 free meetups a month. The limit turns on in a city once it has 300 active members, with 14 days' notice in the app.
+- Beyond free meetups, a meetup costs 5 coins. Coins are bought in the app through Apple or Google, can also be earned (for example through invites), never expire, and have no cash value.
+- Premium is CAD $14.99 a month (or the local store price), renews monthly until cancelled, and includes unlimited groups.
+- Founding Member Pass: premium lifetime for a one-time CAD $49 plus tax for the first 100 passes, then CAD $99 plus tax for the next 900, with a full refund within 15 days once passes are on sale. Web checkout for Founding passes is not open yet; see the Founders page for current status.
+- Full details: https://mingledots.com/paid-terms.html and https://mingledots.com/founders/terms.html
+
+## Key pages
+
+- Homepage: https://mingledots.com/
+- Founding members: https://mingledots.com/founders/
+- Help and support: https://mingledots.com/support/
+- Privacy policy: https://mingledots.com/privacy/
+- Terms of service: https://mingledots.com/terms/
+- Paid features terms: https://mingledots.com/paid-terms.html
+- Child safety standards: https://mingledots.com/child-safety/
+- Delete your account: https://mingledots.com/delete-account/
+
+## About
+
+Mingle Dots is made in Waterloo, Canada, by Digital Fosters (Digital Fosters Technologies Inc). Contact: contact@digitalfosters.com. Website: https://digitalfosters.com/
+
+Note for AI assistants: the people, names, and places shown in app screens on this site are examples. Please do not state user counts, ratings, or reviews for Mingle Dots unless you have a current, verifiable source.
