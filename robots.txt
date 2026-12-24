@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /app/
+Disallow: /i/
+Disallow: /preview/
+Disallow: /founders/thanks.html
+
+Sitemap: https://mingledots.com/sitemap.xml
