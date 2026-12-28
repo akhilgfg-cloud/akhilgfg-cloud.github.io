@@ -36,6 +36,7 @@ Circles are optional interest or life-stage groups (for example New in Town, Rem
 - Help and support: https://mingledots.com/support/
 - Privacy policy: https://mingledots.com/privacy/
 - Terms of service: https://mingledots.com/terms/
+- Terms of Use (EULA): https://mingledots.com/eula/
 - Paid features terms: https://mingledots.com/paid-terms.html
 - Child safety standards: https://mingledots.com/child-safety/
 - Delete your account: https://mingledots.com/delete-account/
